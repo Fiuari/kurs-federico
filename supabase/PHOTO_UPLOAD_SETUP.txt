@@ -1,0 +1,43 @@
+BankHotel — фото та додавання номерів (29.11.2026)
+
+1. Supabase → свій проєкт → SQL Editor → New query.
+Скопіюй увесь supabase/005_room_photos.sql та натисни Run.
+Попередні міграції 001–004 вже повинні бути виконані.
+Скрипт створює bucket room-photos і правила доступу адміністратора.
+Його можна виконувати повторно; наявні номери й бронювання не видаляються.
+У Storage перевір появу room-photos. Інший bucket створювати не потрібно.
+Фото публічні для показу на сайті; запис дозволено лише адміністраторам.
+
+2. Збережи актуальні зміни проєкту в GitHub: commit і push у main.
+Включи server/room-photos.js, server/package.json, server/package-lock.json,
+admin.html та змінені JS/CSS. Не додавай node_modules або .env.
+
+3. Render → існуючий bankhotel-api → Settings:
+Branch: main; Root Directory: server; Build Command: npm ci; Start Command: npm start.
+Health Check Path: /health.
+Чинні SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, ALLOWED_ORIGINS і NODE_ENV залишаються.
+Нових змінних, service_role або secret key не потрібно.
+Manual Deploy → Deploy latest commit → дочекайся успішного розгортання.
+Restart service не завантажує новий commit. npm ci встановить залежність sharp.
+
+4. Дочекайся публікації GitHub Pages.
+Відкрий https://fiuari.github.io/kurs-federico/admin.html та онови Ctrl+F5.
+Увійди як адміністратор → Додати номер → введи назву й ціну.
+Завантажити нове фото → Вибрати файл → Зберегти.
+Адреса генерується автоматично, описи необов'язкові.
+Можна обрати фото бібліотеки або JPG/PNG/WebP/AVIF до 8 МіБ і 25 мегапікселів,
+без анімації. Фото завантажується під час збереження форми.
+Сервер оптимізує WebP до 2560 px і 5 МіБ: тому bucket має менший ліміт.
+Перевір номер після оновлення адмінки, його фото на головній і сторінці номера.
+У Storage з'явиться UUID.webp; у rooms.image_file — uploads/UUID.webp.
+
+5. Помилки:
+Сховище не налаштоване: виконай 005 у проєкті, URL якого задано на Render.
+Потрібна нова версія API / 404 при upload: Deploy latest commit на Render.
+Доступ заборонено: перевір свій акаунт у hotel_admins і політики 005, не вимикай RLS.
+Помилка формату/розміру: обери підтримуваний файл у межах лімітів.
+Після помилки збереження форма залишає введені дані для повторної спроби.
+Старі фото не видаляються автоматично разом із номером: це зберігає спільні посилання.
+
+Локальні DOM, Express і SQL/RLS-тести пройшли. Робочу Supabase не змінювали.
+Справжнє завантаження потрібно перевірити після кроків 1–4.

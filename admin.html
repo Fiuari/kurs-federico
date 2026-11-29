@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/css/room.css">
   <link rel="stylesheet" href="assets/css/auth.css">
   <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/i18n.css">
   <script defer src="assets/js/images.js"></script>
   <script defer src="assets/js/site.js"></script>
@@ -56,12 +57,16 @@
       <div class="editor-heading"><h2 id="editor-title">Add room</h2><button class="icon-button" id="close-editor" type="button" aria-label="Close editor">×</button></div>
       <label>Room name<input id="edit-name" maxlength="100" required></label>
       <label>Booking address<input id="edit-slug" maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="garden-suite" required aria-describedby="slug-help"></label>
-      <p class="admin-note" id="slug-help">Lowercase Latin letters, digits and hyphens. The address stays the same after creation so booking links keep working.</p>
+      <p class="admin-note" id="slug-help">The address is generated automatically. You can change it before saving, using lowercase Latin letters, digits and hyphens.</p>
+      <p class="admin-note">Enter the room name and price. Descriptions are optional; choose a library photo or upload your own.</p>
       <label>Description<textarea id="edit-description" rows="4" maxlength="5000"></textarea></label>
       <label>Price per night (UAH)<input id="edit-price" type="number" min="0.01" max="99999999.99" step="0.01" required></label>
       <label>Room photo<select id="edit-image" required><option value="">Choose a photo</option>
         <option value="roomonemain.png">Superior Twin interior</option><option value="roomtwomain.webp">Deluxe Double interior</option><option value="roomthreemain.webp">Presidential Suite interior</option><option value="roomfourmain.jpg">Cozy Single interior</option>
       </select></label>
+      <label>Upload a new photo<input id="edit-upload" type="file" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif" aria-describedby="upload-help"></label>
+      <p class="admin-note" id="upload-help">Choose a JPG, PNG, WebP or AVIF file up to 8 MB and 25 megapixels. It will be uploaded when you save the room.</p>
+      <button id="clear-upload" class="admin-button secondary" type="button" hidden>Use the library photo</button>
       <img id="image-preview" class="admin-preview" src="assets/img/optimized/roomonemain.png.webp" alt="Selected room photo" width="1938" height="2560">
       <label>Photo description<input id="edit-alt" maxlength="300" placeholder="A bright bedroom with a double bed"></label>
       <label class="check-label"><input id="edit-active" type="checkbox" checked> Available for booking</label>

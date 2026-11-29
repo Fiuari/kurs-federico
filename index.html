@@ -7,6 +7,8 @@
   <title>Rooms &amp; booking · BankHotel</title>
     <link rel="stylesheet" href="assets/css/sprite.css">
     <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/contact-footer.css">
+  <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/i18n.css">
   <script defer src="assets/js/images.js"></script>
   <script defer src="assets/js/site.js"></script>
@@ -146,17 +148,18 @@
   </div>
   <p id="rooms-status" role="status">Loading rooms…</p>
   <button id="retry-rooms" class="catalogue-retry" type="button" hidden>Try again</button>
+  <div class="room-carousel" hidden>
   <div class="swiper" id="room-slider" role="region" aria-roledescription="carousel" aria-label="Available rooms" aria-busy="true"></div>
   <div class="room-slider-controls" role="group" aria-label="Room navigation">
-    <button id="previous-room" type="button" aria-label="Previous room" disabled><span class="sprite sprite-right sprite-left" aria-hidden="true"></span></button>
-    <p id="room-counter" aria-live="polite" aria-atomic="true">0 / 0</p>
-    <button id="next-room" type="button" aria-label="Next room" disabled><span class="sprite sprite-right" aria-hidden="true"></span></button>
+    <p id="room-counter" aria-live="polite" aria-atomic="true"><span class="room-current">0</span><span class="room-divider">/</span><span class="room-total">0</span></p>
+    <button id="next-room" type="button" aria-label="Next room" disabled><span class="polygon sprite sprite-slider-decagon-outline" aria-hidden="true"></span><span class="sprite sprite-right" aria-hidden="true"></span></button>
+  </div>
   </div>
   <noscript>Enable JavaScript to view the current rooms and prices.</noscript>
   <!-- room-template:start -->
 <template id="public-room-card">
   <article class="rooms-wrapper">
-    <img data-room-image class="pres-img" alt="" loading="lazy">
+    <img data-room-preview class="pres-img" alt="" loading="lazy">
     <div class="buttons"><span class="sprite sprite-star" aria-hidden="true"></span><p>Since 1973</p></div>
     <div class="rooms-text-wrapper">
       <h3><a class="room-title-link" data-room-detail></a></h3>
@@ -291,7 +294,8 @@
                 <p class="gallery-decor">Bank hotel <span>Bank__hotel©</span> Bank hotel Bank hotel Bank<br>hotel Bank hotel  Bank hotel Bank  hotel Bank hotel Bank</p>
             </section>
 
-            <section id="contacts" class="get-in-touch secondary-color-bckg">
+            <!-- contact-block:start -->
+<section id="contacts" class="get-in-touch secondary-color-bckg">
                 <div class="git-wrapper">
                     <a href="tel:+380322975020" class="p30 animate-on-scroll">+38 032 297 50 20</a>
 
@@ -322,10 +326,12 @@
                 <h2 class="git-title p30 animate-on-scroll">Get in<span class="yellow">touch</span><i class="sprite sprite-star-large contact-star" aria-hidden="true"></i></h2>
                 <img src="assets/img/icons/wave.png" alt="Decorative wave" class="git-wave animate-on-scroll">
             </section>
+  <!-- contact-block:end -->
 
         </main>
 
-        <footer class="secondary-color-bckg p30">
+        <!-- footer-block:start -->
+<footer class="site-footer secondary-color-bckg p30">
             <section class="footsec animate-on-scroll">
                 <h2 class="footertitle"><span class="yellow">/</span>About Us</h2>
                 <p class="p">The five-star hotel in a beautiful European city with a modern restaurant, conference-hall, and art-bar.</p>
@@ -338,8 +344,9 @@
             </section>
             <section class="footsec animate-on-scroll">
                 <h2 class="footertitle"><span class="yellow">/</span>Contacts</h2>
-                <nav>
+                <nav aria-label="Footer navigation">
                 <ul>
+
                     <li><a href="contacts.html">Contacts</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="tel:+380322975020">+38 032 297 50 20</a></li>
@@ -347,6 +354,7 @@
                 </nav>
             </section>
         </footer>
+  <!-- footer-block:end -->
     </div>
     <script src="assets/js/script.js"></script>
 </body>

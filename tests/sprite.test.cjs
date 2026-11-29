@@ -44,12 +44,26 @@ const tick=()=>new Promise(setImmediate);
   assert.equal(d.querySelector('#room-slider .sprite-star')?.getAttribute('aria-hidden'),'true');
   assert.ok(d.querySelector('#room-slider .sprite-decagon-gold'));
   assert.equal(d.querySelector('#room-slider [data-book-room]').href,'https://fiuari.github.io/kurs-federico/booking.html?room=new-room');
-  for(const id of ['previous-room','next-room']) {
+  assert.equal(d.getElementById('previous-room'),null,'only the forward control is shown');
+  assert.ok(d.querySelector('#next-room .sprite-slider-decagon-outline'));
+  for(const id of ['next-room']) {
     assert.ok(d.getElementById(id).querySelector('.sprite-right'));
     assert.equal(d.getElementById(id).textContent.trim(),'','slider uses original image, not a text arrow');
   }
   d.getElementById('next-room').click();
   assert.equal(d.querySelector('.room-title-link').textContent,'Second room');
+  d.getElementById('next-room').click();
+  assert.equal(d.querySelector('.room-title-link').textContent,'New room','forward control loops back to the first room');
+  assert.equal(d.querySelector('.room-current').textContent,'01');
+  assert.equal(d.querySelector('.room-total').textContent,'02');
+  const search=d.getElementById('room-search');
+  search.value='Second room';search.dispatchEvent(new w.Event('input'));
+  assert.equal(d.getElementById('next-room').disabled,true,'single result cannot advance');
+  search.value='no matching room';search.dispatchEvent(new w.Event('input'));
+  assert.equal(d.querySelector('.room-carousel').hidden,true,'empty results hide the carousel');
+  search.value='';search.dispatchEvent(new w.Event('input'));
+  assert.equal(d.querySelector('.room-carousel').hidden,false);
+  assert.equal(d.getElementById('next-room').disabled,false);
   assert.ok(d.querySelector('#room-slider .sprite-decagon-gold'));
   assert.ok(d.querySelector('.octagon .sprite-octagon-outline'));
   assert.ok(d.querySelector('.double-poly .sprite-decagon-outline'));

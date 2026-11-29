@@ -8,8 +8,10 @@
   <link rel="stylesheet" href="../assets/css/sprite.css">
   <link rel="stylesheet" href="../assets/css/default.css">
   <link rel="stylesheet" href="../assets/css/room.css">
+  <link rel="stylesheet" href="../assets/css/contact-footer.css">
   <link rel="stylesheet" href="../assets/css/facility.css">
   <link rel="stylesheet" href="../assets/css/auth.css">
+  <link rel="stylesheet" href="../assets/css/navigation.css">
   <link rel="stylesheet" href="../assets/css/i18n.css">
   <script defer src="../assets/js/images.js"></script>
   <script defer src="../assets/js/site.js"></script>
@@ -43,33 +45,28 @@
       </div>
       <section class="facility-service">
         <h2>{{heading}}</h2>
-        <p>{{story}}</p>
+        <div class="facility-copy">
+          <p>{{story}}</p>
+          <p>{{story2}}</p>
+        </div>
       </section>
       <section class="facility-feature">
         <h2>{{invitation}}</h2>
-        <img class="detail-photo" src="../assets/img/{{detail.file}}" alt="{{detail.alt}}" loading="lazy">
+        <figure class="facility-detail">
+          <img class="detail-photo" src="../assets/img/{{detail.file}}" alt="{{detail.alt}}" loading="lazy">
+          <figcaption>{{caption}}</figcaption>
+        </figure>
         <img class="feature-photo" src="../assets/img/{{panorama.file}}" alt="{{panorama.alt}}" loading="lazy">
         <div class="feature-text">
           <h3>{{closingTitle}}</h3>
           <p>{{closing}}</p>
+          <p>{{closing2}}</p>
+          <a class="outline-link" href="tel:+380322975020">{{action}}</a>
         </div>
       </section>
     </article>
-    <section class="room-contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-meta">
-        <a class="contact-phone" href="tel:+380322975020">+38 032 297 50 20</a>
-        <p>8 Lystopadovoho Chynu,<br>Lviv, Ukraine</p>
-      </div>
-      <div class="contact-art">
-        <img src="../assets/img/optimized/getintouch.png.webp" alt="" loading="lazy" width="1329" height="1329">
-        <h2 id="contact-title">Get in <em>touch</em></h2>
-      </div>
-      <a class="outline-link" href="tel:+380322975020">{{action}} <span aria-hidden="true">↗</span></a>
-    </section>
+    {{>contact}}
   </main>
-  <footer class="room-footer">
-    <a class="brand" href="../index.html">BankHotel</a>
-    <a class="return-link" href="../index.html#facilities">← All facilities</a>
-  </footer>
+  {{>footer}}
 </body>
 </html>

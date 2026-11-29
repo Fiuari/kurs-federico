@@ -30,6 +30,8 @@ test('API protects routes, validates writes and forwards per-user identity',asyn
     const room={id,slug:'test',name:'Test',description:'Test',price_per_night:10,image_file:'roomonemain.png',image_alt:'Room',is_active:true};
     assert.equal((await request('/api/admin/rooms','admin','POST',room)).status,201);
     assert.equal(calls.at(-1).token,'Bearer admin');
+    assert.equal((await request('/api/admin/rooms','admin','POST',{...room,image_file:'uploads/'+id+'.webp'})).status,201);
+    assert.equal((await request('/api/admin/rooms','admin','POST',{...room,image_file:'uploads/../secret.webp'})).status,400);
     assert.equal((await request('/api/admin/rooms','member','POST',room)).status,403);
     assert.equal((await request('/api/admin/rooms','admin','POST',{...room,price_per_night:-1})).status,400);
     const {id:unused,slug:unusedSlug,...editable}=room;

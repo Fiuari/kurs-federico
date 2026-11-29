@@ -19,12 +19,13 @@ const decagon = '50,5 76.45,13.59 92.79,36.08 92.79,63.92 76.45,86.41 50,95 23.5
 const polygons = [
   ['octagon-outline','30,5 70,5 95,30 95,70 70,95 30,95 5,70 5,30',false],
   ['decagon-outline',decagon,false],
-  ['decagon-gold',decagon,true]
+  ['decagon-gold',decagon,true],
+  ['slider-decagon-outline','98,50 88.83,78.21 64.83,95.65 35.17,95.65 11.17,78.21 2,50 11.17,21.79 35.17,4.35 64.83,4.35 88.83,21.79',false,'#313f38']
 ];
-polygons.forEach(([name,points,filled],index) => {
+polygons.forEach(([name,points,filled,stroke='#fffcf6'],index) => {
   const px = gap + index * (100 + gap * 2), py = tallest + gap * 3;
   entries.push({name,x:px,y:py,width:100,height:100,
-    artwork:`<g transform="translate(${px} ${py})"><polygon points="${points}" ${filled ? 'fill="#fcd043"' : 'fill="none" stroke="#fffcf6" stroke-opacity=".35" stroke-width=".5"'}/></g>`});
+    artwork:`<g transform="translate(${px} ${py})"><polygon points="${points}" ${filled ? 'fill="#fcd043"' : `fill="none" stroke="${stroke}" stroke-opacity=".35" stroke-width=".5"`}/></g>`});
 });
 const width = x, height = tallest + gap * 4 + 100;
 fs.writeFileSync(path.join(root,'assets/img/icons/sprite.svg'),

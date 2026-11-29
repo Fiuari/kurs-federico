@@ -11,10 +11,11 @@ function getHotelClient() {
   return hotelClient;
 }
 
-async function apiRequest(path, {method = "GET", body, authenticated = false} = {}) {
+async function apiRequest(path, {method = "GET", body, file, authenticated = false} = {}) {
   if (!HOTEL_API_URL) throw new Error("API_NOT_CONFIGURED");
   const headers = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (file) headers["Content-Type"] = file.type || "application/octet-stream";
   if (authenticated) {
     const {data, error} = await getHotelClient().auth.getSession();
     if (error) throw error;
@@ -27,7 +28,7 @@ async function apiRequest(path, {method = "GET", body, authenticated = false} = 
   try {
     const response = await fetch(HOTEL_API_URL.replace(/\/$/, "") + "/api" + path, {
       method, headers, signal: controller.signal,
-      body: body === undefined ? undefined : JSON.stringify(body)
+      body: file || (body === undefined ? undefined : JSON.stringify(body))
     });
     const payload = await response.json();
     if (!response.ok) throw Object.assign(new Error(payload.error?.message || "API_UNAVAILABLE"), {code:payload.error?.code, status:response.status});

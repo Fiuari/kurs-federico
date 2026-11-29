@@ -1,7 +1,7 @@
 .admin-layout { max-width: 1400px; margin: auto; padding: clamp(2rem, 5vw, 5rem) var(--edge); }
 .eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; margin-bottom: 1.5rem; }
 .admin-page h1 { font-size: clamp(3.2rem, 7vw, 7rem); letter-spacing: -.04em; margin-bottom: 1.5rem; }
-.admin-page h1 em { color: #89661a; }
+.admin-page h1 em { color: #FCD043; }
 .admin-page h2 { font-size: 2rem; }
 .admin-page p { line-height: 1.5; }
 .admin-button { display: inline-flex; align-items: center; gap: 1rem; padding: .8rem 1.1rem; margin: .5rem .5rem .5rem 0; border: 1px solid #313f38; background: #fcd043; color: #313f38; font: inherit; cursor: pointer; text-decoration: none; }
@@ -35,3 +35,5 @@
 .admin-page table { min-width: 36rem; }
 .editor-actions { flex-wrap: wrap; }
 .editor-heading h2 { min-width: 0; }
+#edit-upload::file-selector-button { border: 0; margin-right: .7rem; padding: .6rem; background: #313f38; color: #fffcf6; font: inherit; cursor: pointer; }
+#edit-upload:disabled::file-selector-button { cursor: wait; }

@@ -8,8 +8,10 @@
   <link rel="stylesheet" href="../assets/css/sprite.css">
   <link rel="stylesheet" href="../assets/css/default.css">
   <link rel="stylesheet" href="../assets/css/room.css">
+  <link rel="stylesheet" href="../assets/css/contact-footer.css">
   <link rel="stylesheet" href="../assets/css/facility.css">
   <link rel="stylesheet" href="../assets/css/auth.css">
+  <link rel="stylesheet" href="../assets/css/navigation.css">
   <link rel="stylesheet" href="../assets/css/i18n.css">
   <script defer src="../assets/js/images.js"></script>
   <script defer src="../assets/js/site.js"></script>
@@ -43,33 +45,83 @@
       </div>
       <section class="facility-service">
         <h2>At your service</h2>
-        <p>Take a seat by the windows and watch the light change across the dining room. Ask the team about the chef’s menu and a wine to go with your meal.</p>
+        <div class="facility-copy">
+          <p>Take a seat by the windows and watch the light change across the dining room.</p>
+          <p>Ask the team about the chef’s menu and a wine to go with your meal.</p>
+        </div>
       </section>
       <section class="facility-feature">
         <h2>From the kitchen to your table</h2>
-        <img class="detail-photo" src="../assets/img/optimized/faciltwo.png.webp" alt="Chefs at work beneath the kitchen lamps" loading="lazy" width="1329" height="858">
-        <img class="feature-photo" src="../assets/img/optimized/facilone.png.webp" alt="A chef finishing a dish before service" loading="lazy" width="1329" height="858">
+        <figure class="facility-detail">
+          <img class="detail-photo" src="../assets/img/optimized/gallerythree.png.webp" alt="A table set for dinner at BankHotel" loading="lazy" width="855" height="1158">
+          <figcaption>Thoughtful details, from the kitchen to the table.</figcaption>
+        </figure>
+        <img class="feature-photo" src="../assets/img/optimized/faciltwo.png.webp" alt="Chefs at work beneath the kitchen lamps" loading="lazy" width="1329" height="858">
         <div class="feature-text">
           <h3>Spend your evening with us</h3>
           <p>For a dinner for two or a table with friends, call the hotel to discuss your visit.</p>
+          <p>Share your preferred time and the number of guests when you call. Please mention any dietary requirements so the team can discuss suitable options.</p>
+          <a class="outline-link" href="tel:+380322975020">Ask about a table</a>
         </div>
       </section>
     </article>
-    <section class="room-contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-meta">
-        <a class="contact-phone" href="tel:+380322975020">+38 032 297 50 20</a>
-        <p>8 Lystopadovoho Chynu,<br>Lviv, Ukraine</p>
-      </div>
-      <div class="contact-art">
-        <img src="../assets/img/optimized/getintouch.png.webp" alt="" loading="lazy" width="1329" height="1329">
-        <h2 id="contact-title">Get in <em>touch</em></h2>
-      </div>
-      <a class="outline-link" href="tel:+380322975020">Ask about a table <span aria-hidden="true">↗</span></a>
-    </section>
+    <section id="contacts" class="get-in-touch secondary-color-bckg">
+                <div class="git-wrapper">
+                    <a href="tel:+380322975020" class="p30 animate-on-scroll">+38 032 297 50 20</a>
+
+                    <div class="git-img-wrapper">
+                    <address class="animate-on-scroll">8 Lystopadovoho <br>Chynu, Lviv</address>
+                    <img src="../assets/img/optimized/getintouch.png.webp" alt="Contact section image" class="animate-on-scroll" width="1329" height="1329" loading="lazy" decoding="async">
+                    </div>
+                    <p class="p30 animate-on-scroll">Find a room</p>
+                    <div class="git-enum-wrapper p30 animate-on-scroll">
+                    <form class="booking-form" action="../booking.html" method="get">
+                        <div class="git-form-group">
+                        <label class="git-dropdown home-date">Check in<input type="date" name="check-in" aria-label="Check in"></label>
+                        </div>
+
+                        <div class="git-form-group">
+                        <label class="git-dropdown home-date">Check out<input type="date" name="check-out" aria-label="Check out"></label>
+                        </div>
+
+                        <button class="git-booking white">Book room</button>
+                    </form>
+                </div>
+                <a href="../booking.html" class="decagon poly-booking animate-on-scroll">
+                        <span class="polygon sprite sprite-decagon-gold" aria-hidden="true"></span>
+
+                        <p>Book room</p>
+                    </a>
+                </div>
+                <h2 class="git-title p30 animate-on-scroll">Get in<span class="yellow">touch</span><i class="sprite sprite-star-large contact-star" aria-hidden="true"></i></h2>
+                <img src="../assets/img/icons/wave.png" alt="Decorative wave" class="git-wave animate-on-scroll">
+            </section>
+
   </main>
-  <footer class="room-footer">
-    <a class="brand" href="../index.html">BankHotel</a>
-    <a class="return-link" href="../index.html#facilities">← All facilities</a>
-  </footer>
+  <footer class="site-footer secondary-color-bckg p30">
+            <section class="footsec animate-on-scroll">
+                <h2 class="footertitle"><span class="yellow">/</span>About Us</h2>
+                <p class="p">The five-star hotel in a beautiful European city with a modern restaurant, conference-hall, and art-bar.</p>
+                <p class="copyright">©2021 All rights reserved. BankHotel.</p>
+            </section>
+            <section class="footsec animate-on-scroll">
+                <h2 class="footertitle"><span class="yellow">/</span>Plan your stay</h2>
+                <p>Choose your dates to see availability and the total price for your stay.</p>
+                <a class="footer-booking" href="../booking.html">Book room</a>
+            </section>
+            <section class="footsec animate-on-scroll">
+                <h2 class="footertitle"><span class="yellow">/</span>Contacts</h2>
+                <nav aria-label="Footer navigation">
+                <ul>
+                    <li><a href="../index.html">Back to home</a></li>
+
+                    <li><a href="../contacts.html">Contacts</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="tel:+380322975020">+38 032 297 50 20</a></li>
+                </ul>
+                </nav>
+            </section>
+        </footer>
+
 </body>
 </html>

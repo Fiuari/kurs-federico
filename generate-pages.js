@@ -31,14 +31,19 @@ for (const { slug, name, description } of legacyRooms) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Invalid legacy room slug");
   files.set(`rooms/${slug}.html`, render(roomTemplate, { base: "../", slug, pageTitle: name + " · BankHotel", pageDescription: description }));
 }
+function sharedBlocks(template, base, showHomeLink) {
+  return template.replace(/{{>(contact|footer)}}/g, (_, name) => render(read(`templates/${name}.html`), { base, showHomeLink }));
+}
 const facilityCards = [];
 for (const [i, facility] of facilities.entries()) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(facility.slug)) throw new Error("Invalid facility slug");
-  files.set(`facilities/${facility.slug}.html`, render(read("templates/facility.html"), facility));
+  files.set(`facilities/${facility.slug}.html`, render(sharedBlocks(read("templates/facility.html"), "../", true), facility));
   facilityCards.push(render(read("templates/facility-card.html"), { ...facility, number: String(i + 1).padStart(2, "0") }).trimEnd());
 }
 let home = replaceCards(read("index.html"), "room-template", [read("templates/room-card.html").trimEnd()]);
 home = replaceCards(home, "facility-cards", facilityCards);
+home = replaceCards(home, "contact-block", [render(read("templates/contact.html"), { base: "" }).trimEnd()]);
+home = replaceCards(home, "footer-block", [render(read("templates/footer.html"), { base: "", showHomeLink: false }).trimEnd()]);
 files.set("index.html", home);
 for (const [file, source] of files) {
   const html = source.replace(/<img\b[^>]*>/g, tag => {

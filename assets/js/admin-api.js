@@ -15,7 +15,16 @@ function saveAdminRoom(id, values, existing) {
   });
 }
 function deleteAdminRoom(id) { return apiRequest("/admin/rooms/" + encodeURIComponent(id), {method:"DELETE",authenticated:true}); }
+function uploadAdminPhoto(file, id) {
+  return apiRequest("/admin/photos/" + encodeURIComponent(id), {method:"POST",file,authenticated:true});
+}
 function adminError(error) {
+  if (["INVALID_PHOTO"].includes(error?.code)) return "Choose a valid JPG, PNG, WebP or AVIF photo, up to 25 megapixels. Animated images are not supported.";
+  if (["BODY_TOO_LARGE", "PHOTO_TOO_LARGE"].includes(error?.code)) return "The photo is too large. Choose a file up to 8 MB.";
+  if (error?.code === "PHOTO_STORAGE_NOT_CONFIGURED") return "Photo storage is not configured. Run supabase/005_room_photos.sql in the Supabase SQL Editor.";
+  if (error?.code === "PHOTO_STORAGE_DENIED") return "Photo upload was denied. Check the administrator account and the storage policies from 005_room_photos.sql.";
+  if (error?.code === "PHOTO_UPLOAD_FAILED") return "The photo could not be uploaded. Your form is preserved; check your connection and try saving again.";
+  if (error?.code === "NOT_FOUND") return "Photo uploads require the latest API. Deploy the updated server on Render and try again.";
   if (error?.code === "INVALID_INPUT") return "Check the room fields and try again.";
   if (["23503", "23001"].includes(error?.code)) return "This room has bookings and cannot be deleted. Edit it and turn off Available for booking instead.";
   if (error?.code === "23505") return "This booking address already exists, or your previous request was saved. Refresh the list before trying again.";

@@ -1,0 +1,68 @@
+/* Shared homepage / facilities contact and footer. Phone layout first. */
+.get-in-touch, .site-footer {
+  --cream: #fffcf6; --green: #313f38; --gold: #fcd043;
+  --line: rgb(49 63 56 / 25%); --edge: clamp(16px, 2.08vw, 40px); --space: clamp(72px, 10.4vw, 200px);
+  color: var(--green); background: var(--cream); font: 16px/1.6 'Helvetica Neue', Arial, sans-serif;
+}
+.get-in-touch *, .site-footer * { min-width: 0; }
+.get-in-touch a, .site-footer a { color: inherit; text-decoration: none; }
+.get-in-touch a:hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.get-in-touch img { height: auto; }
+.get-in-touch address { font-style: normal; }
+.get-in-touch h2 { font-family: Miracle, Georgia, serif; font-weight: 400; text-transform: uppercase; }
+.get-in-touch .booking-form { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+.get-in-touch .home-date { display: grid; gap: 8px; padding: 20px; text-transform: uppercase; font-size: 12px; line-height: 1.4; }
+.get-in-touch .home-date input { width: 100%; min-width: 0; max-width: 100%; border: 0; background: transparent; color: inherit; font: inherit; font-size: 16px; line-height: 1.5; }
+.get-in-touch .git-booking { padding: 24px 16px; border: 0; text-transform: uppercase; font: inherit; font-size: 13px; min-height: 64px; cursor: pointer; }
+.site-footer { padding-inline: var(--edge); }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.get-in-touch{position:relative;display:grid;gap:32px;padding:var(--space) var(--edge) 64px}
+.git-wrapper{display:contents}
+.git-wrapper>a:first-child{grid-row:1;width:fit-content;padding:0;border-bottom:1px solid var(--line);font-size:clamp(22px,4vw,80px);line-height:1.4}
+.git-title{grid-row:2;padding:0;font-size:clamp(64px,13vw,250px);line-height:.95}
+.git-title span{display:block;text-align:right}
+.git-img-wrapper{grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.git-img-wrapper address{text-transform:uppercase;font-size:14px;line-height:1.4}
+.git-img-wrapper img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.git-wrapper>p{grid-row:4;text-transform:uppercase;padding:0}
+.git-enum-wrapper{grid-row:5;padding:0}
+.git-enum-wrapper .booking-form{border:1px solid var(--line)}
+.git-form-group{border-bottom:1px solid var(--line)}
+.git-booking{background:var(--green);color:var(--cream)}
+.git-booking:hover{background:#46594e}
+.git-wrapper>.poly-booking,.git-wave{display:none}
+.site-footer{display:grid;gap:40px;padding-block:48px;border-top:1px solid var(--line)}
+.footsec{display:grid;align-content:start;gap:24px;max-width:42ch}
+.footertitle{font-size:20px;text-transform:uppercase}
+.footertitle>span{margin-right:8px}
+.footsec p,.footsec a{font-size:14px}
+.copyright{opacity:.6}
+.footsec nav ul{display:flex;flex-wrap:wrap;gap:20px;padding:0;list-style:none}
+@media (min-width:700px) { .get-in-touch{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:40px;row-gap:48px} }
+@media (min-width:700px) { .git-wrapper>a:first-child{grid-column:1/-1} }
+@media (min-width:700px) { .git-title{grid-column:1/-1;z-index:1;padding-block:80px 0;pointer-events:none} }
+@media (min-width:700px) { .git-title span{margin-top:32px} }
+@media (min-width:700px) { .git-img-wrapper{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-self:start;align-items:flex-start;padding-bottom:100px} }
+@media (min-width:700px) { .git-img-wrapper img{width:75%;align-self:end} }
+@media (min-width:700px) { .git-wrapper>p,.git-enum-wrapper{grid-column:1/-1} }
+@media (min-width:700px) { .git-form-group{border-bottom:0;border-right:1px solid var(--line)} }
+@media (min-width:700px) { .site-footer{grid-template-columns:1fr 1fr;gap:48px;padding-block:72px} }
+@media (min-width:1200px) { .git-img-wrapper address{font-size:24px} }
+@media (min-width:1200px) { .git-wrapper>p{margin-top:40px;font-size:24px} }
+@media (min-width:1200px) { .git-enum-wrapper{max-width:1100px;width:75%} }
+@media (min-width:1200px) { .site-footer{grid-template-columns:repeat(3,minmax(0,1fr));gap:8%;padding-block:100px} }
+@media (min-width:1200px) { .footsec{max-width:32ch} }
+@media (min-width:1200px) { .footsec p,.footsec a{font-size:16px} }
+.git-title{position:relative}
+.git-title .contact-star{--icon-size: 100px;display:none;position:absolute;left:calc(51% - 51px);top:calc(25% - 24.8883928571px);margin:0}
+@media (min-width:1200px) { .git-title .contact-star{display:block} }
+.site-footer h2.footertitle{font:inherit;font-size:18px;text-transform:none}
+.footer-booking{display:inline-block;padding:12px 20px;border:1px solid currentColor}
+@media (min-width: 700px) {
+  .get-in-touch .booking-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .get-in-touch .home-date { padding: 24px 16px; min-height: 110px; align-content: center; }
+}
+@media (min-width: 1200px) {
+  .get-in-touch .home-date { padding: 28px; min-height: clamp(110px, 7.8vw, 150px); font-size: 14px; }
+}
+html[lang="uk"] .get-in-touch .git-title { font-size: clamp(44px, 9vw, 174px); }

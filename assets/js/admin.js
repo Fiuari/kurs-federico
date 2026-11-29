@@ -9,6 +9,10 @@ let deletingRoom = null;
 let adminUserId = null;
 let adminBusy = false;
 let accessVersion = 0;
+let previewObjectUrl = null;
+let selectedUpload = null;
+let uploadId = null;
+let uploadedPhoto = null;
 const adminMoney = new Intl.NumberFormat("en-GB", { style: "currency", currency: "UAH" });
 
 function setAdminBusy(value) {
@@ -23,6 +27,7 @@ function hideManagement() {
   adminById("admin-content").hidden = true;
   adminById("access-actions").hidden = false;
   editor.close(); deleteDialog.close();
+  clearUpload();
 }
 function renderRooms() {
   const rows = adminRooms.map(room => {
@@ -64,23 +69,59 @@ async function checkAdminAccess() {
   } finally { setAdminBusy(false); }
 }
 function previewImage() {
-  // A local filename only; never render markup from database content.
+  if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = null; }
   const filename = adminById("edit-image").value;
   const photo = adminById("image-preview");
+  if (selectedUpload) {
+    previewObjectUrl = URL.createObjectURL(selectedUpload);
+    photo.onerror = () => { photo.onerror = null; adminById("editor-status").textContent = "The preview could not be displayed. Choose another photo."; };
+    photo.src = previewObjectUrl;
+    return;
+  }
   photo.onerror = () => { photo.onerror = null; photo.src = globalThis.HotelImages ? HotelImages.url("hero.png", hotelRoot) : "assets/img/hero.png"; };
   photo.src = globalThis.HotelImages ? HotelImages.url(filename, hotelRoot) : "assets/img/" + encodeURIComponent(filename);
 }
+function clearUpload(resetInput = true) {
+  if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+  previewObjectUrl = null; selectedUpload = null; uploadId = null; uploadedPhoto = null;
+  if (resetInput) adminById("edit-upload").value = "";
+  adminById("edit-upload").setCustomValidity("");
+  adminById("edit-image").required = true;
+  adminById("clear-upload").hidden = true;
+}
+function selectUpload() {
+  const input = adminById("edit-upload");
+  const file = input.files[0];
+  if (!file) { clearUpload(); previewImage(); return; }
+  clearUpload(false);
+  if (!/\.(jpe?g|png|webp|avif)$/i.test(file.name) || !file.size || file.size > 8 * 1024 * 1024) {
+    const message = "Choose a JPG, PNG, WebP or AVIF photo up to 8 MB.";
+    input.setCustomValidity(globalThis.HotelI18n?.t(message) || message);
+    adminById("clear-upload").hidden = false;
+    adminById("editor-status").textContent = message;
+    previewImage(); return;
+  }
+  selectedUpload = file; uploadId = crypto.randomUUID();
+  adminById("edit-image").required = false;
+  adminById("clear-upload").hidden = false;
+  adminById("editor-status").textContent = "Photo selected: " + file.name;
+  previewImage();
+}
 function openEditor(room = null) {
   if (!adminUserId || adminBusy) return;
-  roomForm.reset();
+  roomForm.reset(); clearUpload();
   editingId = room?.id || null; creatingId = editingId ? null : crypto.randomUUID();
   adminById("editor-title").textContent = room ? "Edit room" : "Add room";
   for (const [field, property] of [["name", "name"], ["slug", "slug"], ["description", "description"], ["price", "price_per_night"], ["alt", "image_alt"]]) {
     adminById("edit-" + field).value = room?.[property] ?? "";
     adminById("edit-" + field).setCustomValidity("");
   }
+  if (!room) adminById("edit-slug").value = "room-" + creatingId.replaceAll("-", "").slice(0, 12);
   const images = adminById("edit-image");
-  if (room?.image_file && ![...images.options].some(option => option.value === room.image_file)) images.add(new Option("Current photo", room.image_file));
+  images.querySelectorAll("[data-current-photo]").forEach(option => option.remove());
+  if (room?.image_file && ![...images.options].some(option => option.value === room.image_file)) {
+    const option = new Option("Current photo", room.image_file); option.dataset.currentPhoto = ""; images.add(option);
+  }
   images.value = room?.image_file || "roomonemain.png";
   adminById("edit-active").checked = room ? room.is_active : true;
   adminById("edit-slug").disabled = !!room;
@@ -120,6 +161,17 @@ roomForm.addEventListener("submit", async event => {
   try {
     await verifySameAdmin();
     if (version !== accessVersion) return;
+    if (selectedUpload) {
+      adminById("editor-status").textContent = "Uploading photo…";
+      if (!uploadedPhoto) {
+        const result = await uploadAdminPhoto(selectedUpload, uploadId);
+        if (version !== accessVersion) return;
+        uploadedPhoto = result.image_file;
+      }
+      if (version !== accessVersion) return;
+      values.image_file = uploadedPhoto;
+      adminById("editor-status").textContent = "Saving…";
+    }
     await saveAdminRoom(editingId || creatingId, values, !!editingId);
     if (version !== accessVersion) return;
     editor.close(); await reloadAfterWrite("Room saved. Booking now uses the updated details.", version);
@@ -142,7 +194,10 @@ adminById("confirm-delete").addEventListener("click", async () => {
   } finally { setAdminBusy(false); }
 });
 adminById("edit-name").addEventListener("input", () => adminById("edit-name").setCustomValidity(""));
-adminById("edit-image").addEventListener("change", previewImage);
+adminById("edit-image").addEventListener("change", () => { clearUpload(); previewImage(); adminById("editor-status").textContent = ""; });
+adminById("edit-upload").addEventListener("change", selectUpload);
+adminById("clear-upload").addEventListener("click", () => { clearUpload(); previewImage(); adminById("editor-status").textContent = ""; });
+editor.addEventListener("close", clearUpload);
 adminById("add-room").addEventListener("click", () => openEditor());
 for (const id of ["refresh-rooms", "retry-access"]) adminById(id).addEventListener("click", checkAdminAccess);
 for (const id of ["close-editor", "cancel-editor"]) adminById(id).addEventListener("click", () => { if (!adminBusy) editor.close(); });

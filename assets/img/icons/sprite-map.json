@@ -70,6 +70,13 @@
       "y": 536,
       "width": 100,
       "height": 100
+    },
+    {
+      "name": "slider-decagon-outline",
+      "x": 356,
+      "y": 536,
+      "width": 100,
+      "height": 100
     }
   ]
 }

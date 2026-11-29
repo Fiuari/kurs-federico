@@ -29,4 +29,5 @@
 .sprite-octagon-outline { --sprite-ratio: 1; --sheet-width: 15.09; --sheet-height: 6.44; --sprite-x: -0.08; --sprite-y: -5.36; --polygon-x: 0.5677785664%; --polygon-y: 98.5294117647%; }
 .sprite-decagon-outline { --sprite-ratio: 1; --sheet-width: 15.09; --sheet-height: 6.44; --sprite-x: -1.24; --sprite-y: -5.36; --polygon-x: 8.8005677786%; --polygon-y: 98.5294117647%; }
 .sprite-decagon-gold { --sprite-ratio: 1; --sheet-width: 15.09; --sheet-height: 6.44; --sprite-x: -2.4; --sprite-y: -5.36; --polygon-x: 17.0333569908%; --polygon-y: 98.5294117647%; }
+.sprite-slider-decagon-outline { --sprite-ratio: 1; --sheet-width: 15.09; --sheet-height: 6.44; --sprite-x: -3.56; --sprite-y: -5.36; --polygon-x: 25.266146203%; --polygon-y: 98.5294117647%; }
 .sprite-left { transform: rotate(180deg); }

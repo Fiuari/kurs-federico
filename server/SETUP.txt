@@ -10,7 +10,7 @@ service_role, secret key або пароль PostgreSQL для цієї реал
 
 1. Підготовка репозиторію
 Переконайся, що попередні SQL 001–004 уже виконані (ти це вже зробила).
-Нової SQL-міграції для API немає.
+Для фото додатково виконай supabase/005_room_photos.sql. Кроки: supabase/PHOTO_UPLOAD_SETUP.txt.
 Збережи зміни й відправ їх у GitHub main, включно з server/package-lock.json.
 Не додавай server/.env та node_modules — вони виключені через .gitignore.
 До налаштування URL API опублікований каталог показуватиме помилку завантаження;
@@ -90,6 +90,7 @@ GET /api/bookings/:id — власне бронювання або null
 POST /api/bookings — збереження через чинну SQL-функцію create_booking
 GET/POST /api/admin/rooms — список/додавання
 PATCH/DELETE /api/admin/rooms/:id — редагування/видалення
+POST /api/admin/photos/:id — завантаження фото адміністратором (сирий файл до 8 МіБ)
 
 Тести: cd server; npm test. Серверні тести використовують імітацію Supabase,
 перевіряють HTTP-маршрути, токени, роль, фільтр власника, валідацію, CORS і помилки.

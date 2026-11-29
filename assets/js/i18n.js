@@ -26,11 +26,13 @@
     if ((match = text.match(/^(\d+) nights?(.*)$/))) return `${match[1]} ${plural(match[1], 'ніч', 'ночі', 'ночей')}${translateLine(match[2]) ? ' ' + translateLine(match[2]) : ''}`;
     if ((match = text.match(/^Delete “(.+)”\?$/))) return `Видалити «${translateLine(match[1])}»?`;
     if ((match = text.match(/^(View|Edit|Delete) (.+)$/))) return ({View:'Переглянути',Edit:'Редагувати',Delete:'Видалити'})[match[1]] + ' ' + translateLine(match[2]);
+    if ((match = text.match(/^Photo selected: (.+)$/))) return 'Обране фото: ' + match[1];
     if ((match = text.match(/^Signed in as (.+)$/))) return 'Ви увійшли як ' + match[1];
     if ((match = text.match(/^Pay (.+) \(demo\)$/))) return 'Оплатити ' + translateLine(match[1]) + ' (демо)';
     if ((match = text.match(/^Booking reference: (.+)$/))) return 'Номер бронювання: ' + match[1];
     if ((match = text.match(/^(.+) overview$/))) return 'Огляд: ' + translateLine(match[1]);
     if ((match = text.match(/^(.+) · BankHotel$/))) return translateLine(match[1]) + ' · BankHotel';
+    if ((match = text.match(/^Another view of (.+)$/))) return "Інший ракурс: " + translateLine(match[1]);
     if ((match = text.match(/^(.+) (interior|bedroom)$/))) return (match[2] === 'interior' ? 'Інтер’єр: ' : 'Спальня: ') + translateLine(match[1]);
     // Receipt: translate its room/payment label; preserve the guest's name and IDs.
     if ((match = text.match(/^(.+?) · (.+)$/))) {

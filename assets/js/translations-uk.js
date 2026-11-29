@@ -29,7 +29,7 @@ window.HOTEL_UK = {
   "View details": "Докладніше", "Best": "Найкращі", "Our gallery": "Наша галерея",
   "Explore our spacious rooms with the gorgeous view to the historical part of the city. Each room has an exclusive interior design decorated with modern art pieces that will make your stay unforgettable.": "Відкрийте для себе просторі номери з чудовим краєвидом на історичну частину міста. Унікальні інтер’єри та твори сучасного мистецтва зроблять ваш відпочинок незабутнім.",
   "It is our pleasure to meet your most unrealistic expectations.": "Із задоволенням перевершимо ваші найсміливіші очікування.",
-  "Get in": "Будьмо на", "touch": "зв’язку", "About Us": "Про нас", "News": "Новини", "Social": "Соцмережі",
+  "Get in": "Ми на", "touch": "зв’язку", "About Us": "Про нас", "News": "Новини", "Social": "Соцмережі",
   "The five-star hotel in a beautiful European city with a modern restaurant, conference-hall, and art-bar.": "П’ятизірковий готель у прекрасному європейському місті із сучасним рестораном, конференц-залом та артбаром.",
   "©2021 All rights reserved. BankHotel.": "©2021 Усі права захищено. BankHotel.",
   "Sign up to our newsletter not to miss exclusive offers and information about the upcoming events.": "Підпишіться на розсилку, щоб не пропустити спеціальні пропозиції та майбутні події.",
@@ -167,3 +167,39 @@ Object.assign(window.HOTEL_UK, {
 });
 
 Object.assign(window.HOTEL_UK, {"Loading…": "Завантаження…", "Choose a photo": "Оберіть фото", "8 Lystopadovoho Chynu, Lviv, Ukraine": "вул. Листопадового Чину, 8, Львів, Україна", "Room administration": "Керування номерами"});
+Object.assign(window.HOTEL_UK, {"Close menu": "Закрити меню"});
+
+Object.assign(window.HOTEL_UK, {
+  "Back to home": "На головну",
+  "Footer navigation": "Навігація у футері",
+  "A bartender preparing a drink at the counter": "Бармен готує напій біля барної стійки",
+  "Take a seat by the windows and watch the light change across the dining room.": "Сідайте біля вікна й спостерігайте, як світло змінює атмосферу ресторану.",
+  "Ask the team about the chef’s menu and a wine to go with your meal.": "Запитайте команду про меню шефа та вино, яке пасуватиме до вашої страви.",
+  "Share your preferred time and the number of guests when you call. Please mention any dietary requirements so the team can discuss suitable options.": "Під час дзвінка повідомте бажаний час і кількість гостей. Якщо маєте особливі вимоги до харчування, згадайте про них, щоб команда запропонувала відповідні варіанти.",
+  "Thoughtful details, from the kitchen to the table.": "Увага до деталей — від кухні до вашого столу.",
+  "A working session with colleagues and a seminar for a larger group call for different arrangements.": "Робоча зустріч із колегами та семінар для більшої групи потребують різної організації простору.",
+  "Tell the hotel team about your programme, seating and equipment needs.": "Розкажіть команді готелю про програму заходу, розміщення учасників і потрібне обладнання.",
+  "Discuss the schedule, presentation equipment and breaks with the team before your visit. Together you can choose an arrangement that suits your meeting.": "Заздалегідь обговоріть із командою розклад, обладнання для презентацій і перерви. Разом ви зможете обрати зручний формат зустрічі.",
+  "A place to pause and exchange ideas.": "Місце для перепочинку та обміну ідеями.",
+  "Pull up a stool at the counter for a closer look at the wine selection.": "Влаштуйтеся біля барної стійки, щоб ближче познайомитися з винною добіркою.",
+  "If you prefer a cocktail, ask the team about the bar’s signature drinks.": "Якщо надаєте перевагу коктейлю, запитайте команду про фірмові напої бару.",
+  "Whether you are meeting friends or finishing a day in the city, take time to enjoy the setting. The bar team can help you choose a drink to suit your evening.": "Зустрічаєтеся з друзями чи завершуєте день у місті — знайдіть час насолодитися атмосферою. Команда бару допоможе обрати напій для вашого вечора.",
+  "Good company and time to unwind.": "Приємна компанія та час для відпочинку."
+});
+
+Object.assign(window.HOTEL_UK, {
+  "The address is generated automatically. You can change it before saving, using lowercase Latin letters, digits and hyphens.": "Адреса створюється автоматично. До збереження її можна змінити, використовуючи малі латинські літери, цифри й дефіси.",
+  "Enter the room name and price. Descriptions are optional; choose a library photo or upload your own.": "Введіть назву номера й ціну. Описи необов’язкові; оберіть готове фото або завантажте власне.",
+  "Upload a new photo": "Завантажити нове фото",
+  "Choose a JPG, PNG, WebP or AVIF file up to 8 MB and 25 megapixels. It will be uploaded when you save the room.": "Оберіть фото JPG, PNG, WebP або AVIF розміром до 8 МБ і 25 мегапікселів. Воно завантажиться під час збереження номера.",
+  "Use the library photo": "Використати готове фото",
+  "Choose a JPG, PNG, WebP or AVIF photo up to 8 MB.": "Оберіть фото JPG, PNG, WebP або AVIF розміром до 8 МБ.",
+  "Uploading photo…": "Завантажуємо фото…",
+  "The preview could not be displayed. Choose another photo.": "Не вдалося показати попередній перегляд. Оберіть інше фото.",
+  "Choose a valid JPG, PNG, WebP or AVIF photo, up to 25 megapixels. Animated images are not supported.": "Оберіть коректне фото JPG, PNG, WebP або AVIF до 25 мегапікселів. Анімовані зображення не підтримуються.",
+  "The photo is too large. Choose a file up to 8 MB.": "Фото завелике. Оберіть файл до 8 МБ.",
+  "Photo storage is not configured. Run supabase/005_room_photos.sql in the Supabase SQL Editor.": "Сховище фото не налаштоване. Виконайте supabase/005_room_photos.sql у SQL Editor Supabase.",
+  "Photo upload was denied. Check the administrator account and the storage policies from 005_room_photos.sql.": "Завантаження фото заборонене. Перевірте права адміністратора та правила сховища з 005_room_photos.sql.",
+  "The photo could not be uploaded. Your form is preserved; check your connection and try saving again.": "Не вдалося завантажити фото. Дані форми збережені; перевірте з’єднання та спробуйте зберегти ще раз.",
+  "Photo uploads require the latest API. Deploy the updated server on Render and try again.": "Для завантаження фото потрібна нова версія API. Оновіть сервер на Render і спробуйте ще раз."
+});

@@ -33,6 +33,27 @@ async function denied(sql, code = '42501') {
     await db.exec(fs.readFileSync(path.join(root,'supabase',name),'utf8'));
   }
   await db.query('insert into public.hotel_admins(user_id) values ($1)',[admin]);
+  // Simulate the Storage tables/grants locally; exercise the real migration policies.
+  await db.exec(`create schema storage;
+    create table storage.buckets(id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+    create table storage.objects(id uuid primary key default gen_random_uuid(), bucket_id text, name text, unique(bucket_id,name));
+    alter table storage.objects enable row level security;
+    grant usage on schema storage to anon, authenticated;
+    grant select, insert, update on storage.objects to anon, authenticated;`);
+  const photoSQL=fs.readFileSync(path.join(root,'supabase/005_room_photos.sql'),'utf8');
+  await db.exec(photoSQL);await db.exec(photoSQL);
+  await asUser('anon');
+  await denied(`insert into storage.objects(bucket_id,name) values ('room-photos','${created}.webp')`);
+  await asUser('authenticated',guest);
+  await denied(`insert into storage.objects(bucket_id,name) values ('room-photos','${created}.webp')`);
+  await asUser('authenticated',admin);
+  await db.query(`insert into storage.objects(bucket_id,name) values ('room-photos','${created}.webp')`);
+  await denied(`insert into storage.objects(bucket_id,name) values ('room-photos','unsafe.svg')`);
+  await denied(`insert into storage.objects(bucket_id,name) values ('other-bucket','${created}.webp')`);
+  assert.equal((await db.query(`update storage.objects set name='${admin}.webp' returning name`)).rows.length,1);
+  await asUser('authenticated',guest);
+  assert.equal((await db.query('select * from storage.objects')).rows.length,0);
+  assert.equal((await db.query(`update storage.objects set name='${guest}.webp' returning name`)).rows.length,0);
   await asUser('anon');
   assert.equal((await db.query('select * from rooms')).rows.length,4);
   await denied("insert into rooms(slug,name,price_per_night,image_file) values ('bad','Bad',1,'x.png')");
@@ -70,5 +91,5 @@ async function denied(sql, code = '42501') {
   await asUser('authenticated',admin);
   assert.equal((await db.query('select public.is_hotel_admin() as allowed')).rows[0].allowed,false,'revocation takes effect without a new JWT');
   assert.equal((await db.query("update rooms set name='Revoked' returning id")).rows.length,0);
-  console.log('PASS: migrations rerun, anonymous/member denial, no self-promotion, admin CRUD, inactive visibility, immutable address, positive price, booking ownership/price, FK delete protection, immediate role revocation. Isolated PostgreSQL with simulated auth.uid(), not live Supabase.');
+  console.log('PASS: migrations rerun, room photo bucket policies, anonymous/member denial, no self-promotion, admin CRUD, inactive visibility, immutable address, positive price, booking ownership/price, FK delete protection, immediate role revocation. Isolated PostgreSQL with simulated auth.uid(), not live Supabase.');
 })().catch(error=>{console.error(error.message, error.code);process.exitCode=1;}).finally(()=>db.close());

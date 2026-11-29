@@ -1,5 +1,6 @@
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
+const {validRoomPhoto, saveRoomPhoto} = require('./room-photos');
 const fields = 'id, slug, name, description, price_per_night, image_file, image_alt';
 const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
@@ -13,7 +14,7 @@ function roomBody(body, creating) {
   if (typeof body.name !== 'string' || !body.name.trim() || body.name.trim().length > 100 ||
     typeof body.description !== 'string' || body.description.length > 5000 ||
     typeof body.price_per_night !== 'number' || !Number.isFinite(body.price_per_night) || body.price_per_night <= 0 || body.price_per_night > 99999999.99 ||
-    typeof body.image_file !== 'string' || !/^[a-z0-9][a-z0-9._-]*\.(png|jpe?g|webp|avif)$/i.test(body.image_file) ||
+    !validRoomPhoto(body.image_file) ||
     typeof body.image_alt !== 'string' || body.image_alt.length > 300 || typeof body.is_active !== 'boolean') throw fail(400, 'INVALID_INPUT');
   return {...body, name: body.name.trim()};
 }
@@ -84,6 +85,9 @@ function createApp({url, key, origins, clientFactory = createClient}) {
     res.status(201).json(await result(req.db.rpc('create_booking',b).single()));
   });
   app.use('/api/admin',authenticated,administrator);
+  app.post('/api/admin/photos/:id',checkId,express.raw({type:()=>true,limit:'8mb'}),async(req,res)=>{
+    res.status(201).json(await saveRoomPhoto(req.db, req.params.id, req.body));
+  });
   app.get('/api/admin/rooms',async(req,res)=>res.json(await result(req.db.from('rooms').select(fields+', is_active').order('created_at'))));
   app.post('/api/admin/rooms',async(req,res)=>res.status(201).json(await result(req.db.from('rooms').insert(roomBody(req.body,true)).select().single())));
   app.patch('/api/admin/rooms/:id',checkId,async(req,res)=>res.json(await result(req.db.from('rooms').update(roomBody(req.body,false)).eq('id',req.params.id).select().single())));
@@ -101,7 +105,7 @@ function createApp({url, key, origins, clientFactory = createClient}) {
     if (domainMessages.includes(error.message)) {status=error.message==='SIGN_IN_REQUIRED'?401:409;message=error.message;code=error.message;}
     else if (error.type === 'entity.parse.failed') {status=400;code=message='INVALID_JSON';}
     else if (error.type === 'entity.too.large') {status=413;code=message='BODY_TOO_LARGE';}
-    else if (!databaseCodes[code] && !['SIGN_IN_REQUIRED','ADMIN_REQUIRED','AUTH_UNAVAILABLE','ORIGIN_NOT_ALLOWED','INVALID_INPUT','ROOM_NOT_FOUND','NOT_FOUND'].includes(code)) {code=message='API_UNAVAILABLE';}
+    else if (!databaseCodes[code] && !['SIGN_IN_REQUIRED','ADMIN_REQUIRED','AUTH_UNAVAILABLE','ORIGIN_NOT_ALLOWED','INVALID_INPUT','ROOM_NOT_FOUND','NOT_FOUND','INVALID_PHOTO','PHOTO_TOO_LARGE','PHOTO_STORAGE_NOT_CONFIGURED','PHOTO_STORAGE_DENIED','PHOTO_UPLOAD_FAILED'].includes(code)) {code=message='API_UNAVAILABLE';}
     res.status(status).json({error:{code,message}});
   });
   return app;

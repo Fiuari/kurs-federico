@@ -1,0 +1,44 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const {JSDOM} = require('jsdom');
+const root = path.join(__dirname, '..');
+for (const file of ['index.html', 'auth.html']) {
+  const dom = new JSDOM(fs.readFileSync(path.join(root,file),'utf8'), {runScripts:'outside-only'});
+  const w=dom.window, d=w.document;
+  let change;
+  const media={matches:false,addEventListener(event,fn){change=fn;}};
+  w.matchMedia=()=>media;
+  w.eval(fs.readFileSync(path.join(root,'assets/js/site.js'),'utf8'));
+  const toggle=d.querySelector('.burger, .nav-toggle'), close=d.querySelector('.drawer-close');
+  const viewport=d.querySelector('.nav-viewport'), main=d.querySelector('main');
+  assert.equal(viewport.inert,true);
+  toggle.click();
+  assert.equal(toggle.getAttribute('aria-expanded'),'true');
+  assert.equal(main.inert,true);
+  assert(d.documentElement.classList.contains('navigation-locked'));
+  assert.equal(d.activeElement,close);
+  close.click();
+  assert.equal(viewport.inert,true);
+  assert(!main.inert);
+  assert.equal(d.activeElement,toggle);
+  toggle.click();
+  // Enlarging the window must unlock the document and keep desktop links usable.
+  media.matches=true;change();
+  assert.equal(viewport.inert,false);
+  assert(!main.inert);
+  assert(!d.documentElement.classList.contains('navigation-locked'));
+  assert.equal(d.activeElement.tagName,'A');
+  media.matches=false;change();
+  assert.equal(viewport.inert,true);
+  toggle.click();
+  d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  assert.equal(toggle.getAttribute('aria-expanded'),'false');
+  assert.equal(d.activeElement,toggle);
+  toggle.click();
+  viewport.querySelector('a').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  assert.equal(viewport.inert,true);
+  assert(!d.documentElement.classList.contains('navigation-locked'));
+  dom.window.close();
+}
+console.log('PASS: home/inner drawers, focus, close button, Escape, link navigation, background isolation and desktop/mobile resize.');
