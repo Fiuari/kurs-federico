@@ -1,5 +1,3 @@
-// A backdrop gesture must start AND end outside the dialog, so selecting text
-// inside a form and releasing the pointer outside cannot accidentally close it.
 function dismissOnBackdrop(dialog, canClose = () => true) {
   let startedOutside = false;
   function outside(event) {

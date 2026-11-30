@@ -23,7 +23,6 @@ for (const file of ['index.html', 'auth.html']) {
   assert(!main.inert);
   assert.equal(d.activeElement,toggle);
   toggle.click();
-  // Enlarging the window must unlock the document and keep desktop links usable.
   media.matches=true;change();
   assert.equal(viewport.inert,false);
   assert(!main.inert);

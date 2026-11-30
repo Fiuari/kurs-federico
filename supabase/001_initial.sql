@@ -1,5 +1,3 @@
--- Execute the entire file in the project's SQL Editor.
--- Initial schema: one row represents one individually bookable room.
 begin;
 
 create extension if not exists btree_gist with schema extensions;
@@ -43,9 +41,6 @@ create index if not exists bookings_user_id_idx on public.bookings(user_id);
 
 alter table public.rooms enable row level security;
 alter table public.bookings enable row level security;
-
--- Browser access for this setup step is read-only.
--- Booking creation and administrator writes will get explicit server-side rules later.
 revoke all on public.rooms from anon, authenticated;
 revoke all on public.bookings from anon, authenticated;
 grant usage on schema public to anon, authenticated;
@@ -59,8 +54,6 @@ create policy rooms_public_read on public.rooms
 drop policy if exists bookings_owner_read on public.bookings;
 create policy bookings_owner_read on public.bookings
   for select to authenticated using ((select auth.uid()) = user_id);
-
--- Seed rooms follows. Rerunning preserves any existing room edits.
 
 insert into public.rooms (slug, name, description, price_per_night, image_file, image_alt) values
 ('superior-twin', 'Superior Twin', 'Explore the Superior Twin at BankHotel in Lviv, with views of the historic city and a marble bathroom.', '3200', 'roomonemain.png', 'Superior Twin bedroom with an upholstered headboard and a pendant lamp'),

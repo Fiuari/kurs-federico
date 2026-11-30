@@ -1,10 +1,9 @@
-[hidden] { display: none !important; }
 .account-layout {
   max-width: 1350px; margin: auto; padding: clamp(2rem, 5vw, 5rem) var(--edge);
   display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 8vw, 8rem);
 }
 .account-intro h1 { font-size: clamp(3.5rem, 6vw, 7rem); line-height: 1; letter-spacing: -.03em; margin-bottom: 2rem; }
-.account-intro em { color: #89661a; }
+.account-intro em { color: #FCD043; }
 .account-intro img { width: 100%; max-height: 25rem; object-fit: cover; }
 .account-panel { align-self: center; }
 .account-panel h2 { font-size: clamp(2.1rem, 4vw, 3.6rem); margin-bottom: 1rem; }
@@ -23,8 +22,6 @@
 .auth-secondary { background: transparent; }
 .account-panel button:disabled { opacity: .6; cursor: wait; }
 #registration-note { font-size: .85rem; }
-.masthead .room-nav { flex-wrap: wrap; }
-.masthead { flex-wrap: wrap; }
  .account-intro img { display: none; }
 @media (min-width: 701px) {
   .account-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

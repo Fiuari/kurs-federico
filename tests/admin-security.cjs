@@ -1,5 +1,3 @@
-// Optional local SQL integration test: npm install --no-save @electric-sql/pglite
-// Runs only an isolated in-memory database; never connects to Supabase.
 const { PGlite } = require('@electric-sql/pglite');
 const { btree_gist } = require('@electric-sql/pglite/contrib/btree_gist');
 const fs = require('node:fs');
@@ -33,7 +31,6 @@ async function denied(sql, code = '42501') {
     await db.exec(fs.readFileSync(path.join(root,'supabase',name),'utf8'));
   }
   await db.query('insert into public.hotel_admins(user_id) values ($1)',[admin]);
-  // Simulate the Storage tables/grants locally; exercise the real migration policies.
   await db.exec(`create schema storage;
     create table storage.buckets(id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
     create table storage.objects(id uuid primary key default gen_random_uuid(), bucket_id text, name text, unique(bucket_id,name));

@@ -1,4 +1,3 @@
-// Shared by booking and demo payment. Room prices and occupancy come from Supabase.
 let availableRooms = [];
 let occupiedDates = [];
 const arrivalTimes = ["14:00", "16:00", "18:00"];
@@ -20,7 +19,6 @@ function readBookingForm() {
 const roomFor = slug => availableRooms.find(room => room.slug === slug);
 
 function calendarDays() {
-  // Use the hotel's timezone, matching validation in the database.
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
   const part = type => Number(parts.find(p => p.type === type).value);
   return Array.from({ length: 31 }, (_, i) => new Date(Date.UTC(part("year"), part("month") - 1, part("day") + i + 1)).toISOString().slice(0, 10));

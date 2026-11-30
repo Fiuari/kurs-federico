@@ -7,7 +7,7 @@
             <m:uri>TextArea</m:uri>
             <m:checkedby>http://jigsaw.w3.org/css-validator/</m:checkedby>
             <m:csslevel>css3</m:csslevel>
-            <m:date>2026-11-27T10:45:30Z</m:date>
+            <m:date>2026-11-29T11:56:16Z</m:date>
             <m:validity>true</m:validity>
             <m:result>
                 <m:errors xml:lang="en">
@@ -21,7 +21,7 @@
                         <m:uri>file://localhost/TextArea</m:uri>
         
                         <m:warning>
-                            <m:line>21</m:line>
+                            <m:line>19</m:line>
                             <m:level>0</m:level>
                             <m:message>Due to their dynamic nature, CSS variables are currently not statically checked</m:message>
                             <m:type>css-variable</m:type>

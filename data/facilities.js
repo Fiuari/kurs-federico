@@ -1,4 +1,3 @@
-// Shared content for the homepage accordion and the facility pages.
 module.exports = [
   {
     "slug": "restaurant",

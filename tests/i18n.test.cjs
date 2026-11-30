@@ -1,5 +1,3 @@
-// Run: node tests/i18n.test.cjs [path-to-jsdom-package]
-// DOM tests only: no real browser, network requests or database writes.
 const {JSDOM} = require(process.argv[2] || 'jsdom');
 const fs = require('node:fs');
 const path = require('node:path');

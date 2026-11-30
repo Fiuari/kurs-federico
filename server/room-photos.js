@@ -12,7 +12,6 @@ async function saveRoomPhoto(db, id, bytes) {
     const image = sharp(bytes, {limitInputPixels:25000000, failOn:'warning'});
     const info = await image.metadata();
     if (!['jpeg','png','webp','heif'].includes(info.format) || (info.pages || 1) > 1) throw Error('Unsupported image');
-    // Re-encode actual image data, strip metadata and keep the original aspect ratio.
     photo = await image.rotate().resize({width:2560,height:2560,fit:'inside',withoutEnlargement:true})
       .webp({quality:90,effort:4}).toBuffer();
   } catch { throw fail(400, 'INVALID_PHOTO'); }

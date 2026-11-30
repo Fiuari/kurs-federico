@@ -1,4 +1,3 @@
-// Full form/CRUD flow with mocked API. Never changes the live hotel database.
 const {JSDOM}=require('jsdom');
 const fs=require('node:fs');
 const path=require('node:path');

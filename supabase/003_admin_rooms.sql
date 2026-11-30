@@ -1,7 +1,4 @@
--- Run once after 001_initial.sql and 002_booking_creation.sql. Rerunnable.
 begin;
-
--- Membership can be changed only by the database owner, never from the website.
 create table if not exists public.hotel_admins (
   user_id uuid primary key references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
@@ -34,10 +31,7 @@ create policy rooms_admin_delete on public.rooms for delete to authenticated
 revoke insert, update, delete on public.rooms from anon, authenticated;
 grant insert (id, slug, name, description, price_per_night, image_file, image_alt, is_active)
   on public.rooms to authenticated;
--- Keep existing booking links, IDs and creation timestamps stable.
 grant update (name, description, price_per_night, image_file, image_alt, is_active)
   on public.rooms to authenticated;
 grant delete on public.rooms to authenticated;
-
--- Existing FK bookings.room_id ON DELETE RESTRICT protects reservation history.
 commit;

@@ -1,5 +1,3 @@
-// Run: node tests/dialogs.test.cjs [path-to-jsdom-package]
-// DOM integration tests with mocked API/auth; no live bookings are created.
 const {JSDOM} = require(process.argv[2] || 'jsdom');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -91,7 +89,6 @@ async function page({storage=new Map(), user={id:'a',user_metadata:{full_name:'G
   assert.equal(retry.d.getElementById('retry-booking').hidden,false);
   retry.state.inventoryError=false;retry.d.getElementById('retry-booking').click();await settle();
   assert.equal(retry.d.getElementById('guest').value,'My draft guest');
-  // Simulate Back restoring an old open document after successful demo payment.
   await restored.start();restored.storage.delete(key);
   const backEvent=new restored.w.Event('pageshow');Object.defineProperty(backEvent,'persisted',{value:true});
   restored.w.dispatchEvent(backEvent);await settle();

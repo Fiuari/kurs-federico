@@ -1,6 +1,4 @@
-// Shared URLs work both at / and at /kurs-federico/ on GitHub Pages.
 const publicRoomsRoot = new URL("../../", document.currentScript.src);
-const publicRoomFields = "id, slug, name, description, price_per_night, image_file, image_alt";
 const publicRoomMoney = new Intl.NumberFormat("en-GB", { style: "currency", currency: "UAH", maximumFractionDigits: 2 });
 function roomPageUrl(slug) {
   const url = new URL("room.html", publicRoomsRoot);
@@ -22,7 +20,6 @@ function setRoomImage(image, room) {
 }
 function selectPublicRooms(rooms, search, sort) {
   const term = search.trim().toLocaleLowerCase();
-  // Match both the source and translated descriptions without changing DB values.
   return rooms.filter(room => [room.name, room.description].map(text =>
     globalThis.HotelI18n ? HotelI18n.searchText(text) : text
   ).join(" ").toLocaleLowerCase().includes(term))

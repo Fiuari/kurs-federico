@@ -1,4 +1,3 @@
-// Publishable browser key. Access is controlled by Supabase grants and RLS.
 const SUPABASE_URL = "https://ntydnzeagkjpvwayqacf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nnrHwBWj2iIN2yZ9kW-qTQ_wluMkWFr";
 let hotelClient;
@@ -23,7 +22,6 @@ async function apiRequest(path, {method = "GET", body, file, authenticated = fal
     headers.Authorization = "Bearer " + data.session.access_token;
   }
   const controller = new AbortController();
-  // Allows a sleeping Render instance time to start. Never automatically retry writes.
   const timeout = setTimeout(() => controller.abort(), 70000);
   try {
     const response = await fetch(HOTEL_API_URL.replace(/\/$/, "") + "/api" + path, {

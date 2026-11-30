@@ -1,5 +1,5 @@
 {
-  "width": 1509,
+  "width": 1416,
   "height": 644,
   "icons": [
     {
@@ -11,17 +11,9 @@
       "height": 44
     },
     {
-      "name": "up",
-      "file": "up.png",
-      "x": 101,
-      "y": 8,
-      "width": 77,
-      "height": 44
-    },
-    {
       "name": "right",
       "file": "right.png",
-      "x": 194,
+      "x": 101,
       "y": 8,
       "width": 512,
       "height": 512
@@ -29,7 +21,7 @@
     {
       "name": "star",
       "file": "Star.png",
-      "x": 722,
+      "x": 629,
       "y": 8,
       "width": 134,
       "height": 140
@@ -37,7 +29,7 @@
     {
       "name": "star-large",
       "file": "Starbig.png",
-      "x": 872,
+      "x": 779,
       "y": 8,
       "width": 448,
       "height": 446
@@ -45,7 +37,7 @@
     {
       "name": "flower",
       "file": "flower.png",
-      "x": 1336,
+      "x": 1243,
       "y": 8,
       "width": 157,
       "height": 158

@@ -133,7 +133,6 @@ form.addEventListener("input", rememberForm);
 window.addEventListener("pagehide", rememberForm);
 window.addEventListener("pageshow", event => {
   if (!event.persisted) return;
-  // Back/Forward can restore the old document from browser memory after payment.
   formUserId = null;
   modal.close(); byId("confirmation").close();
   form.reset();
@@ -165,7 +164,6 @@ form.addEventListener("submit", async event => {
     const signature = JSON.stringify(details);
     const previous = requestDraft || readCheckout();
     requestDraft = { ...details, id: previous?.signature === signature ? previous.id : crypto.randomUUID(), signature };
-    // Keep the same ID after a network failure, so retrying cannot duplicate the write.
     try { rememberCheckout(requestDraft); }
     catch { if (stay.method === "online") throw new Error("STORAGE_REQUIRED"); }
     if (stay.method === "online") { location.assign("payment.html"); return; }
@@ -213,7 +211,6 @@ async function initializeBooking() {
     const user = await currentUser();
     if (version !== accessVersion) return;
     if (state.userId !== user.id) { forgetForm(); return; }
-    // A reload during a request must not restore a form for an already saved stay.
     const checkout = readCheckout();
     if (checkout?.userId === user.id && await savedBooking(checkout.id)) {
       if (version !== accessVersion) return;

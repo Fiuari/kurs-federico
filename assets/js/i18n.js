@@ -1,5 +1,3 @@
-// One small DOM translator shared by static pages and asynchronously rendered UI.
-// It changes text/accessible labels only, never form values, URLs or API payloads.
 (() => {
   'use strict';
   const storageKey = 'bankhotel.language';
@@ -34,14 +32,12 @@
     if ((match = text.match(/^(.+) · BankHotel$/))) return translateLine(match[1]) + ' · BankHotel';
     if ((match = text.match(/^Another view of (.+)$/))) return "Інший ракурс: " + translateLine(match[1]);
     if ((match = text.match(/^(.+) (interior|bedroom)$/))) return (match[2] === 'interior' ? 'Інтер’єр: ' : 'Спальня: ') + translateLine(match[1]);
-    // Receipt: translate its room/payment label; preserve the guest's name and IDs.
     if ((match = text.match(/^(.+?) · (.+)$/))) {
       const label = match[1] === 'Total' ? 'Разом' : translateLine(match[1]);
       return label + ' · ' + (/(?:UAH|₴)/.test(match[2]) ? translateLine(match[2]) : match[2]);
     }
     const refreshSuffix = ' The list could not refresh. Press Refresh to load the latest rooms.';
     if (text.endsWith(refreshSuffix)) return translateLine(text.slice(0, -refreshSuffix.length)) + ' ' + dictionary[refreshSuffix.trim()];
-    // These formats are produced by our existing English Intl formatters.
     return text.replace(/(?:UAH|₴)\s*([\d,]+\.\d{2})/g, (_, amount) =>
       new Intl.NumberFormat('uk-UA', {style:'currency', currency:'UAH'}).format(Number(amount.replaceAll(',', ''))))
       .replace(/\b(\d{1,2}) ([A-Z][a-z]{2,3}) (\d{4})\b/g, (original, day, month, year) => {
@@ -52,7 +48,6 @@
   }
   function t(source) {
     if (language === 'en' || !source.trim()) return source;
-    // Preserve line breaks in receipts and whitespace around nested spans/emphasis.
     return source.split('\n').map(line => {
       if (!line.trim()) return line;
       return line.match(/^\s*/)[0] + translateLine(line) + line.match(/\s*$/)[0];
@@ -102,8 +97,6 @@
     document.documentElement.lang = language;
     translateTree(document.documentElement);
     document.querySelectorAll('[data-language-switch] select').forEach(select => { select.value = language; });
-    // Our custom validity messages also follow the current language. Browser-built
-    // required/email messages follow the browser/OS language, as usual.
     document.querySelectorAll('input, textarea, select').forEach(field => {
       if (!field.validity.customError) return;
       const source = Object.keys(dictionary).find(key => dictionary[key] === field.validationMessage) || field.validationMessage;
@@ -137,8 +130,6 @@
     else { switcher.classList.add('language-switch-standalone'); document.body.prepend(switcher); }
     translateTree(document.documentElement);
     const observer = new MutationObserver(records => {
-      // Translate only changed subtrees. Original English is retained per node,
-      // so toggling back never requires a reload or a second database request.
       for (const record of records) {
         if (record.type === 'characterData') textNode(record.target);
         else if (record.type === 'attributes') elementLabels(record.target);

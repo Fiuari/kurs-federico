@@ -11,8 +11,6 @@ const params = new URLSearchParams(location.search);
 const hashParams = new URLSearchParams(location.hash.slice(1));
 let registerMode = false;
 let requestRunning = false;
-
-// Only predefined destinations are accepted; URL parameters cannot redirect off-site.
 const destination = new URL(params.get("next") === "admin" ? "admin.html" : params.get("next") === "booking" ? "booking.html" : "index.html", hotelRoot);
 if (params.get("next") === "booking" && /^[a-z0-9-]+$/.test(params.get("room") || "")) {
   destination.searchParams.set("room", params.get("room"));
@@ -92,7 +90,6 @@ authForm.addEventListener("submit", async event => {
     const credentials = { email: authEmail.value.trim(), password: authPassword.value };
     let result;
     if (registerMode) {
-      // Use an exact callback URL that can be allowed in Supabase URL Configuration.
       result = await client.auth.signUp({
         ...credentials,
         options: { emailRedirectTo: new URL("auth.html", hotelRoot).href, data: { full_name: fullName.value.trim() } }

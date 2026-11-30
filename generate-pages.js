@@ -1,5 +1,3 @@
-// Run with: node generate-pages.js
-// Room content is loaded from Supabase in the browser; generate only shared shells.
 const fs = require("node:fs");
 const path = require("node:path");
 const legacyRooms = require("./data/rooms");
@@ -25,11 +23,10 @@ function replaceCards(home, section, items) {
 }
 const files = new Map();
 const roomTemplate = read("templates/room.html");
-files.set("room.html", render(roomTemplate, { base: "", slug: "", pageTitle: "Room details · BankHotel", pageDescription: "Explore BankHotel rooms in Lviv, view photos and current prices, and choose dates for your stay. Room availability is updated when you book." }));
-// Keep previously shared URLs working. These contain no stale room content.
+files.set("room.html", render(sharedBlocks(roomTemplate, "", true), { base: "", slug: "", pageTitle: "Room details · BankHotel", pageDescription: "Explore BankHotel rooms in Lviv, view photos and current prices, and choose dates for your stay. Room availability is updated when you book." }));
 for (const { slug, name, description } of legacyRooms) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Invalid legacy room slug");
-  files.set(`rooms/${slug}.html`, render(roomTemplate, { base: "../", slug, pageTitle: name + " · BankHotel", pageDescription: description }));
+  files.set(`rooms/${slug}.html`, render(sharedBlocks(roomTemplate, "../", true), { base: "../", slug, pageTitle: name + " · BankHotel", pageDescription: description }));
 }
 function sharedBlocks(template, base, showHomeLink) {
   return template.replace(/{{>(contact|footer)}}/g, (_, name) => render(read(`templates/${name}.html`), { base, showHomeLink }));

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="assets/css/sprite.css">
   <link rel="stylesheet" href="assets/css/default.css">
   <link rel="stylesheet" href="assets/css/room.css">
-  <link rel="stylesheet" href="assets/css/auth.css">
+  <link rel="stylesheet" href="assets/css/contact-footer.css">
   <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/i18n.css">
   <script defer src="assets/js/images.js"></script>
@@ -56,13 +56,59 @@
         <div class="vanity"><h2>Plan your arrival</h2><p>Check-in: 14:00, 16:00 or 18:00.<br>Check-out: 08:00, 10:00 or 12:00.<br>All times are local to Lviv.</p></div>
         <a class="outline-link" data-book-room href="booking.html">Book room <span aria-hidden="true">↘</span></a>
       </section>
-      <section class="room-contact" id="contact" aria-labelledby="contact-title">
-        <div class="contact-meta"><a class="contact-phone" href="tel:+380322975020">+38 032 297 50 20</a><p>8 Lystopadovoho Chynu,<br>Lviv, Ukraine</p></div>
-        <div class="contact-art"><img src="assets/img/optimized/getintouch.png.webp" alt="" loading="lazy" width="1329" height="1329"><h2 id="contact-title">Get in <em>touch</em></h2></div>
-        <a class="outline-link" href="tel:+380322975020">Call to book <span aria-hidden="true">↗</span></a>
-      </section>
+
     </div>
+    <section id="contacts" class="get-in-touch secondary-color-bckg">
+                <div class="git-wrapper">
+                    <a href="tel:+380322975020" class="p30 animate-on-scroll">+38 032 297 50 20</a>
+
+                    <div class="git-img-wrapper">
+                    <address class="animate-on-scroll">8 Lystopadovoho <br>Chynu, Lviv</address>
+                    <img src="assets/img/optimized/getintouch.png.webp" alt="Contact section image" class="animate-on-scroll" width="1329" height="1329" loading="lazy" decoding="async">
+                    </div>
+                    <p class="p30 animate-on-scroll">Find a room</p>
+                    <div class="git-enum-wrapper p30 animate-on-scroll">
+                    <form class="booking-form" action="booking.html" method="get">
+                        <div class="git-form-group">
+                        <label class="git-dropdown home-date">Check in<input type="date" name="check-in" aria-label="Check in"></label>
+                        </div>
+
+                        <div class="git-form-group">
+                        <label class="git-dropdown home-date">Check out<input type="date" name="check-out" aria-label="Check out"></label>
+                        </div>
+
+                        <button class="git-booking white">Book room</button>
+                    </form>
+                </div>
+                </div>
+                <h2 class="git-title p30 animate-on-scroll">Get in<span class="yellow">touch</span><i class="sprite sprite-star-large contact-star" aria-hidden="true"></i></h2>
+            </section>
+
   </main>
-  <footer class="room-footer"><a class="brand" href="index.html">BankHotel</a><a class="return-link" href="index.html#rooms">← All rooms &amp; apartments</a></footer>
+  <footer class="site-footer secondary-color-bckg p30">
+            <section class="footsec animate-on-scroll">
+                <h2 class="footertitle"><span class="yellow">/</span>About Us</h2>
+                <p class="p">The five-star hotel in a beautiful European city with a modern restaurant, conference-hall, and art-bar.</p>
+                <p class="copyright">©2021 All rights reserved. BankHotel.</p>
+            </section>
+            <section class="footsec animate-on-scroll">
+                <h2 class="footertitle"><span class="yellow">/</span>Plan your stay</h2>
+                <p>Choose your dates to see availability and the total price for your stay.</p>
+                <a class="footer-booking" href="booking.html">Book room</a>
+            </section>
+            <section class="footsec animate-on-scroll">
+                <h2 class="footertitle"><span class="yellow">/</span>Contacts</h2>
+                <nav aria-label="Footer navigation">
+                <ul>
+                    <li><a href="index.html">Back to home</a></li>
+
+                    <li><a href="contacts.html">Contacts</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="tel:+380322975020">+38 032 297 50 20</a></li>
+                </ul>
+                </nav>
+            </section>
+        </footer>
+
 </body>
 </html>

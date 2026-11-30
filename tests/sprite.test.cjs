@@ -1,4 +1,3 @@
-// Run: node tests/sprite.test.cjs [path-to-jsdom-package]
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -10,7 +9,8 @@ const svg = read('assets/img/icons/sprite.svg');
 const css = read('assets/css/sprite.css');
 const pngs = [...svg.matchAll(/href="data:image\/png;base64,([^"]+)"/g)];
 const sources = map.icons.filter(i=>i.file);
-assert.equal(pngs.length,6);
+assert.equal(pngs.length,5);
+assert.deepEqual(sources.map(entry=>entry.name), ['down','right','star','star-large','flower']);
 sources.forEach((entry,index)=>{
   assert.deepEqual(Buffer.from(pngs[index][1],'base64'),fs.readFileSync(path.join(root,'assets/img/icons',entry.file)),entry.file+' preserved byte-for-byte');
 });
@@ -70,5 +70,5 @@ const tick=()=>new Promise(setImmediate);
   assert.ok(d.querySelector('.double-poly .sprite-down'));
   assert.equal(d.querySelectorAll('.accordion-toggle .sprite-right').length,3);
   dom.window.close();
-  console.log('PASS: six PNGs preserved byte-for-byte, vector polygon variants, non-overlapping atlas, nested paths, generated pages and dynamic room cards/slider. API mocked.');
+  console.log('PASS: five PNGs preserved byte-for-byte, vector polygon variants, non-overlapping atlas, nested paths, generated pages and dynamic room cards/slider. API mocked.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

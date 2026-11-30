@@ -7,7 +7,7 @@
             <m:uri>TextArea</m:uri>
             <m:checkedby>http://jigsaw.w3.org/css-validator/</m:checkedby>
             <m:csslevel>css3</m:csslevel>
-            <m:date>2026-11-28T08:38:01Z</m:date>
+            <m:date>2026-11-29T11:56:09Z</m:date>
             <m:validity>true</m:validity>
             <m:result>
                 <m:errors xml:lang="en">
@@ -21,35 +21,35 @@
                         <m:uri>file://localhost/TextArea</m:uri>
         
                         <m:warning>
-                            <m:line>2</m:line>
+                            <m:line>1</m:line>
                             <m:level>0</m:level>
                             <m:message>Due to their dynamic nature, CSS variables are currently not statically checked</m:message>
                             <m:type>css-variable</m:type>
                         </m:warning>
         
                         <m:warning>
-                            <m:line>5</m:line>
+                            <m:line>4</m:line>
                             <m:level>0</m:level>
                             <m:message>Due to their dynamic nature, CSS variables are currently not statically checked</m:message>
                             <m:type>css-variable</m:type>
                         </m:warning>
         
                         <m:warning>
-                            <m:line>29</m:line>
+                            <m:line>27</m:line>
                             <m:level>0</m:level>
                             <m:message>Due to their dynamic nature, CSS variables are currently not statically checked</m:message>
                             <m:type>css-variable</m:type>
                         </m:warning>
         
                         <m:warning>
-                            <m:line>32</m:line>
+                            <m:line>30</m:line>
                             <m:level>0</m:level>
                             <m:message>Due to their dynamic nature, CSS variables are currently not statically checked</m:message>
                             <m:type>css-variable</m:type>
                         </m:warning>
         
                         <m:warning>
-                            <m:line>35</m:line>
+                            <m:line>33</m:line>
                             <m:level>0</m:level>
                             <m:message>Due to their dynamic nature, CSS variables are currently not statically checked</m:message>
                             <m:type>css-variable</m:type>

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="{{base}}assets/css/sprite.css">
   <link rel="stylesheet" href="{{base}}assets/css/default.css">
   <link rel="stylesheet" href="{{base}}assets/css/room.css">
-  <link rel="stylesheet" href="{{base}}assets/css/auth.css">
+  <link rel="stylesheet" href="{{base}}assets/css/contact-footer.css">
   <link rel="stylesheet" href="{{base}}assets/css/navigation.css">
   <link rel="stylesheet" href="{{base}}assets/css/i18n.css">
   <script defer src="{{base}}assets/js/images.js"></script>
@@ -56,13 +56,10 @@
         <div class="vanity"><h2>Plan your arrival</h2><p>Check-in: 14:00, 16:00 or 18:00.<br>Check-out: 08:00, 10:00 or 12:00.<br>All times are local to Lviv.</p></div>
         <a class="outline-link" data-book-room href="{{base}}booking.html">Book room <span aria-hidden="true">↘</span></a>
       </section>
-      <section class="room-contact" id="contact" aria-labelledby="contact-title">
-        <div class="contact-meta"><a class="contact-phone" href="tel:+380322975020">+38 032 297 50 20</a><p>8 Lystopadovoho Chynu,<br>Lviv, Ukraine</p></div>
-        <div class="contact-art"><img src="{{base}}assets/img/optimized/getintouch.png.webp" alt="" loading="lazy" width="1329" height="1329"><h2 id="contact-title">Get in <em>touch</em></h2></div>
-        <a class="outline-link" href="tel:+380322975020">Call to book <span aria-hidden="true">↗</span></a>
-      </section>
+
     </div>
+    {{>contact}}
   </main>
-  <footer class="room-footer"><a class="brand" href="{{base}}index.html">BankHotel</a><a class="return-link" href="{{base}}index.html#rooms">← All rooms &amp; apartments</a></footer>
+  {{>footer}}
 </body>
 </html>

@@ -70,8 +70,8 @@ npm start
 API працюватиме на http://localhost:3000.
 Для локального API у api-config.js задай const HOTEL_API_URL = 'http://localhost:3000';
 Для GitHub Pages потрібна HTTPS-адреса Render, localhost там працювати не буде.
-За початкової конфігурації localhost автоматично обраний лише для локального сайту;
-адреса для опублікованого сайту навмисно порожня до отримання справжнього URL Render.
+Поточна конфігурація використовує Render API і для локального, і для опублікованого сайту.
+Після локальної перевірки поверни адресу Render перед публікацією api-config.js.
 
 7. Помилки
 - ORIGIN_NOT_ALLOWED або CORS: перевір ALLOWED_ORIGINS, порт, http/https; збережи і redeploy.

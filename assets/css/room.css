@@ -9,7 +9,7 @@
 
 .room-page a { color: inherit; }
 .room-page h1, .room-page h2 { font-weight: 400; }
-.room-page a:focus-visible, .room-page summary:focus-visible {
+.room-page a:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
 }
@@ -32,12 +32,12 @@
 .brand { font-size: 1.3rem; letter-spacing: -.055em; text-decoration: none; }
 .room-nav { display: flex; flex-wrap: wrap; gap: .9rem; }
 .header-phone { display: none; }
-.room-nav a, .header-phone, .return-link {
+.room-nav a, .header-phone {
   font-size: .8rem;
   text-decoration: none;
   text-transform: uppercase;
 }
-.room-nav a:hover, .header-phone:hover, .return-link:hover { text-decoration: underline; }
+.room-nav a:hover, .header-phone:hover { text-decoration: underline; }
 
 .room-hero {
   position: relative;
@@ -122,28 +122,18 @@
   column-gap: 2rem;
   row-gap: 2rem;
 }
-.details img { width: 100%; object-fit: cover; margin-bottom: 1.8rem; }
-.bath img { aspect-ratio: 1; }
 .vanity { width: 82%; justify-self: end; }
-.vanity img { aspect-ratio: 3 / 4; }
 .details h2 { margin-bottom: 1rem; }
 .outline-link { width: fit-content; text-decoration: none; text-transform: uppercase; font-size: .88rem; }
 .outline-link:hover { background: var(--green); color: var(--paper); }
-.room-contact { border-top: 1px solid #c4c6ba; padding: clamp(3rem, 6vw, 7rem) var(--edge); }
-.contact-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 1rem; }
-.contact-meta p { text-transform: uppercase; font-size: .85rem; line-height: 1.4; }
 .contact-phone { font-size: clamp(1.25rem, 2.8vw, 3rem); text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.contact-art { position: relative; margin: 2rem 0; padding-block: 2rem; }
-.contact-art img { width: 40%; margin-left: auto; margin-right: 0; aspect-ratio: 4 / 3; object-fit: cover; }
-.contact-art h2 { position: absolute; bottom: 0; font-size: clamp(4rem, 12.2vw, 15rem); text-transform: uppercase; line-height: .95; }
-.contact-art em { color: #8b6418; font-weight: normal; }
 .room-footer { border-top: 1px solid #c4c6ba; }
 
 @media (min-width: 701px) {
   .masthead, .room-footer { padding-block: 1.4rem; }
   .header-phone { display: block; }
   .room-nav { gap: clamp(1rem, 3vw, 3rem); }
-  .room-nav a, .return-link { font-size: .8rem; }
+  .room-nav a { font-size: .8rem; }
   .room-hero { min-height: clamp(32rem, 47vw, 58rem); gap: 2rem; }
   .room-hero h1 { font-size: clamp(5.2rem, 8.6vw, 11rem); }
   .hero-photo { object-position: 50% 54%; }
@@ -152,7 +142,6 @@
   .details { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18%; }
   .bedroom img { aspect-ratio: 2 / 1; }
   .vanity { width: auto; justify-self: stretch; }
-  .contact-art img { width: 26%; margin-right: 7%; }
 }
 
 .room-state { padding: 4rem var(--edge); min-height: 55vh; }
@@ -164,7 +153,6 @@
 
 .since .sprite-star { --icon-size: 28px; --icon-height: 28px; }
 
-/* Mobile navigation is enhanced only when site.js is available. */
 .masthead { flex-wrap: wrap; }
 .masthead .brand { margin-right: auto; }
 .masthead .language-switch { order: 1; }

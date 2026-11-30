@@ -5,7 +5,6 @@ const roomSort = document.getElementById("room-sort");
 const catalogueStatus = document.getElementById("rooms-status");
 const retryRooms = document.getElementById("retry-rooms");
 const nextRoom = document.getElementById("next-room");
-// Existing pairs from data/rooms.js. Match the main photo so admin changes stay consistent.
 const roomPreviewFiles = new Map([
   ["roomonemain.png", "roomoneside.png"],
   ["roomtwomain.webp", "roomtwoside.webp"],
@@ -18,14 +17,30 @@ let roomIndex = 0;
 let catalogueLoading = false;
 let catalogueReady = false;
 
-function renderRoomSlide() {
-  roomSlider.replaceChildren();
+let slideAnimations = [];
+let slideGeneration = 0;
+const roomCarousel = document.querySelector(".room-carousel");
+const reducedSlideMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+function finishRoomTransition() {
+  slideGeneration++;
+  slideAnimations.forEach(animation => animation.cancel());
+  slideAnimations = [];
+  roomSlider.querySelectorAll(".is-leaving").forEach(slide => slide.remove());
+  roomCarousel.classList.remove("is-transitioning");
+  nextRoom.disabled = catalogueLoading || visibleRooms.length < 2;
+}
+reducedSlideMotion?.addEventListener("change", finishRoomTransition);
+
+function renderRoomSlide(animate = false) {
+  finishRoomTransition();
+  const previousSlide = roomSlider.firstElementChild;
+  if (!animate) roomSlider.replaceChildren();
   nextRoom.disabled = visibleRooms.length < 2;
   const room = visibleRooms[roomIndex];
   document.querySelector(".room-carousel").hidden = !room;
   document.querySelector(".room-current").textContent = room ? String(roomIndex + 1).padStart(2, "0") : "0";
   document.querySelector(".room-total").textContent = room ? String(visibleRooms.length).padStart(2, "0") : "0";
-  if (!room) return;
+  if (!room) { roomSlider.replaceChildren(); return; }
   const fragment = roomCardTemplate.content.cloneNode(true);
   fragment.querySelector(".room-title-link").textContent = room.name;
   fragment.querySelector(".room-summary").textContent = room.description;
@@ -42,7 +57,28 @@ function renderRoomSlide() {
     preview.onerror = () => { preview.onerror = null; preview.hidden = true; };
     preview.src = roomImageUrl(previewFile);
   }
-  roomSlider.append(fragment);
+  const incomingSlide = fragment.firstElementChild;
+  roomSlider.prepend(fragment);
+  if (!animate || !previousSlide || reducedSlideMotion?.matches || !incomingSlide.animate) {
+    if (previousSlide !== incomingSlide) previousSlide?.remove();
+    return;
+  }
+  previousSlide.classList.add("is-leaving");
+  previousSlide.inert = true;
+  previousSlide.setAttribute("aria-hidden", "true");
+  previousSlide.style.zIndex = "0";
+  incomingSlide.style.zIndex = "1";
+  roomCarousel.classList.add("is-transitioning");
+  nextRoom.disabled = true;
+  const generation = slideGeneration;
+  const timing = {duration: 2000, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "both"};
+  slideAnimations = [
+    incomingSlide.animate([{transform: "translateX(100%)"}, {transform: "translateX(0)"}], timing),
+    previousSlide.animate([{transform: "translateX(0)"}, {transform: "translateX(-25%)"}], timing)
+  ];
+  Promise.all(slideAnimations.map(animation => animation.finished)).then(() => {
+    if (generation === slideGeneration) finishRoomTransition();
+  }).catch(() => {}); // Filtering, refresh or reduced-motion changes may cancel a transition.
 }
 function filterRoomSlides(preferredSlug) {
   visibleRooms = selectPublicRooms(catalogueRooms, roomSearch.value, roomSort.value);
@@ -78,8 +114,11 @@ async function refreshRoomCatalogue() {
 roomSearch.addEventListener("input", () => filterRoomSlides());
 roomSort.addEventListener("change", () => filterRoomSlides());
 retryRooms.addEventListener("click", refreshRoomCatalogue);
-nextRoom.addEventListener("click", () => { if (visibleRooms.length) { roomIndex = (roomIndex + 1) % visibleRooms.length; renderRoomSlide(); } });
-// Returning from the admin page refreshes changes without a manual rebuild.
+nextRoom.addEventListener("click", () => {
+  if (nextRoom.disabled || visibleRooms.length < 2) return;
+  roomIndex = (roomIndex + 1) % visibleRooms.length;
+  renderRoomSlide(true);
+});
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshRoomCatalogue(); });
 window.addEventListener("pageshow", event => { if (event.persisted) refreshRoomCatalogue(); });
 refreshRoomCatalogue();

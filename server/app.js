@@ -71,7 +71,6 @@ function createApp({url, key, origins, clientFactory = createClient}) {
   app.get('/api/availability',async(req,res)=>res.json(await result(publicClient.rpc('room_availability'))));
   app.get('/api/me/admin',authenticated,async(req,res)=>res.json(await result(req.db.rpc('is_hotel_admin'))));
   app.get('/api/bookings/:id',authenticated,checkId,async(req,res)=>{
-    // Explicit owner filtering complements the existing owner RLS policy.
     res.json(await result(req.db.from('bookings').select('*, rooms(name, slug)').eq('id',req.params.id).eq('user_id',req.user.id).maybeSingle()));
   });
   app.post('/api/bookings',authenticated,async(req,res)=>{
@@ -81,7 +80,6 @@ function createApp({url, key, origins, clientFactory = createClient}) {
       !/^\d{4}-\d{2}-\d{2}$/.test(b.p_check_in || '') || !/^\d{4}-\d{2}-\d{2}$/.test(b.p_check_out || '') ||
       !['14:00','16:00','18:00'].includes(b.p_arrival_time) || !['08:00','10:00','12:00'].includes(b.p_departure_time) ||
       !['desk','online'].includes(b.p_payment_method) || typeof b.p_expected_rate !== 'number' || !Number.isFinite(b.p_expected_rate) || b.p_expected_rate<=0) throw fail(400,'INVALID_INPUT');
-    // SQL derives user_id from the forwarded JWT, checks dates/price and handles retries.
     res.status(201).json(await result(req.db.rpc('create_booking',b).single()));
   });
   app.use('/api/admin',authenticated,administrator);

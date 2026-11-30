@@ -1,4 +1,3 @@
-// Resolve from this script, so nested room pages and GitHub Pages use the same base.
 const hotelRoot = new URL("../../", document.currentScript.src);
 function accountUrl() {
   const url = new URL("auth.html", hotelRoot);
@@ -35,9 +34,7 @@ try {
     if (event === "SIGNED_OUT") {
       try { sessionStorage.removeItem("bankhotel.demo.checkout"); sessionStorage.removeItem("bankhotel.booking.checkout"); sessionStorage.removeItem("bankhotel.booking.form"); } catch {}
     }
-    // Keep callbacks synchronous; Supabase calls must be made outside this handler.
     document.dispatchEvent(new CustomEvent("hotel-auth-change", { detail: { event, session } }));
   });
 } catch {
-  // The account page displays a retryable error if the SDK could not load.
 }

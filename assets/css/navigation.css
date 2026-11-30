@@ -1,4 +1,3 @@
-/* One animated drawer for the homepage and every inner-page header. */
 .nav-viewport, .nav-panel { display: contents; }
 .drawer-bar { display: none; }
 html.navigation-locked, html.navigation-locked body { overflow: hidden; overscroll-behavior: none; }

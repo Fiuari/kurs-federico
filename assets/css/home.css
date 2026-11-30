@@ -1,4 +1,3 @@
-/* Home page only. Phone layout first; wider layouts are added below. */
 @font-face {
   font-family: Miracle;
   src: url('../fonts/Miracle.otf') format('opentype');
@@ -42,7 +41,6 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .yellow { color: var(--gold); }
 .inf { font-size: 14px; line-height: 1.2; text-transform: uppercase; }
 
-/* Desktop header; navigation.css provides the full-screen mobile drawer. */
 .header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 80px; color: var(--cream); padding-block: 18px; }
 .logo { font-size: 20px; font-weight: 500; }
 .header-account { margin-left: auto; padding: 8px 12px; border: 1px solid var(--gold); color: var(--gold); line-height: 1.3; }
@@ -60,7 +58,6 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .contact { white-space: nowrap; }
 .adress-h { font-size: 14px; }
 
-/* Hero */
 .title-wrapper { display: grid; gap: 24px; padding-block: 24px 36px; }
 .title-wrapper h1 { color: var(--cream); font-size: clamp(64px, 22vw, 160px); letter-spacing: -.055em; white-space: nowrap; }
 .preview { font-size: 11px; line-height: 1.6; text-align: center; }
@@ -80,7 +77,6 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .inf-wrapper .inf { text-align: left; }
 .inf-wrapper address, .inf-wrapper a { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Each polygon variant uses its own vector region of the shared CSS sprite. */
 .decagon, .octagon { position: relative; display: grid; place-items: center; width: 120px; aspect-ratio: 1; flex-shrink: 0; }
 .decagon > .polygon, .octagon > .polygon { position: absolute; inset: 0; width: 100%; height: 100%; }
 .poly-booking p { position: relative; z-index: 1; font-size: 14px; font-style: italic; color: var(--green); }
@@ -90,7 +86,6 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .double-poly > .sprite-down { position: absolute; --icon-size: 14px; bottom: 23%; }
 .down { --icon-size: 14px; position: relative; }
 
-/* About */
 .about-us-section { position: relative; padding-block: 40px var(--space); overflow: clip; }
 .about-wrapper { position: relative; z-index: 1; display: grid; gap: 32px; }
 .about-wrapper > h2 { grid-row: 1; width: fit-content; text-align: right; font-size: clamp(60px, 8vw, 150px); color: var(--gold); }
@@ -106,7 +101,6 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .circle-text { width: 100%; height: 100%; transform: rotate(-135deg);}
 .blyamba-gallery .circle-text {transform: rotate(-90deg);}
 
-/* Live catalogue: all IDs and data attributes are retained for home-rooms.js. */
 .rooms-section { padding-block: var(--space) 64px; }
 .rooms-title-wrapper { display: grid; gap: 32px; margin-bottom: 36px; }
 .rooms-title-wrapper h2 { font-size: clamp(40px, 7.9vw, 150px); }
@@ -116,9 +110,18 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .room-filters input, .room-filters select { width: 100%; padding: 12px; border: 1px solid var(--line); background: transparent; color: var(--green); border-radius: 0; }
 #rooms-status { margin-block: 20px; font-size: 14px; }
 .catalogue-retry { padding: 12px 20px; margin-bottom: 24px; border: 1px solid var(--green); background: var(--gold); }
-.room-carousel { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 28px 32px; align-items: start; }
-/* Shared grid keeps the permanent button in place while room content changes. */
-.room-carousel .swiper, .room-carousel .rooms-wrapper, .room-carousel .rooms-text-wrapper, .room-carousel .room-slider-controls { display: contents; }
+.room-carousel { display: grid; grid-template-rows: auto auto auto auto auto; grid-template-columns: 64px minmax(0, 1fr); gap: 28px 32px; align-items: start; }
+.room-carousel .rooms-text-wrapper, .room-carousel .room-slider-controls { display: contents; }
+.room-carousel .swiper, .room-carousel .rooms-wrapper {
+  display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid;
+  grid-column: 1 / -1; grid-row: 1 / -1;
+}
+.room-carousel .swiper { overflow: clip; isolation: isolate; }
+.room-carousel .rooms-wrapper { background: var(--cream); min-width: 0; }
+.room-carousel .rooms-wrapper.is-leaving { pointer-events: none; }
+.room-carousel.is-transitioning .rooms-wrapper { will-change: transform; }
+.room-carousel #next-room, .room-carousel #room-counter { z-index: 3; }
+
 .rooms-wrapper .pres-img, .rooms-wrapper .buttons { display: none; }
 .rooms-booking-wrapper { position: relative; grid-column: 1 / -1; grid-row: 1; }
 .room-photo-link { display: block; }
@@ -135,7 +138,6 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 #room-counter { grid-column: 2; grid-row: 2; justify-self: end; display: flex; align-items: center; gap: 24px; margin: 0; font-size: 14px; line-height: 1.5; }
 .room-divider, .room-total { color: #9baba4; }
 
-/* Facilities */
 .our-facilities { padding-block: 48px var(--space); }
 .facilities-grid-wrapper { display: grid; gap: 36px; padding-block: 48px; border-top: 1px solid var(--line); }
 .facilities-grid-wrapper .inf { text-align: right; }
@@ -153,19 +155,17 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .number { font-size: 24px; }
 .title { font-size: clamp(26px, 4vw, 64px); overflow-wrap: anywhere; }
 .accordion-toggle { width: 44px; height: 44px; padding: 10px; border: 0; background: none; }
-.accordion-toggle .sprite { --icon-size: 24px; transition: transform .2s; }
+.accordion-toggle .sprite { --icon-size: 24px; transition: transform 2s cubic-bezier(.65, 0, .35, 1); }
 .accordion-item header > p { display: none; grid-column: 2 / -1; grid-row: 3; max-width: 42ch; font-size: 15px; }
 .accordion-item.open header > p { display: block; }
 .accordion-item.open .accordion-toggle .sprite { transform: rotate(90deg); }
 .facility-details { display: block; margin-top: 12px; text-decoration: underline; text-underline-offset: 4px; }
 
-/* Full-width photograph */
 .best-apartments { position: relative; min-height: 560px; padding-block: 60px; display: flex; flex-direction: column; justify-content: space-between; gap: 160px; background: url('../img/optimized/best.png.webp') center / cover; overflow: clip; }
 .best-apartments h2 { position: relative; z-index: 1; font-size: clamp(44px, 8vw, 150px); }
 .best-apartments p { position: relative; z-index: 1; font-size: 17px; line-height: 1.35; text-transform: uppercase; max-width: 24ch; }
 .wave { position: absolute; bottom: 8%; left: 0; width: 100%; pointer-events: none; }
 
-/* Gallery uses grid rows that grow with their content instead of a fixed height. */
 .our-gallery { padding-block: var(--space) 64px; color: var(--cream); overflow: clip; }
 .our-gallery > .inf { display: none; }
 .gallery-title-wrapper { display: grid; justify-items: center; gap: 32px; padding-inline: var(--edge); text-align: center; }
@@ -181,12 +181,6 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .gallery-prymit-wr > .polygon { position: static; width: 44px; height: 44px; flex-shrink: 0; }
 .gallery-decor { display: none; }
 
-/* Contact and footer are shared in contact-footer.css. */
-.newsletter .input-wrapper { display: flex; border: 1px solid var(--line); }
-.newsletter input { width: 100%; padding: 16px; border: 0; background: transparent; color: var(--green); }
-.newsletter button { width: 56px; flex-shrink: 0; border: 0; background: transparent; font-size: 24px; }
-
-/* Tablet */
 @media (min-width: 700px) {
   .title-wrapper { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px 40px; padding-block: 32px 48px; }
   .title-wrapper h1 { grid-column: 1 / -1; font-size: clamp(120px, 17vw, 210px); }
@@ -246,7 +240,6 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
   .gallery-decor span { color: var(--cream); }
 }
 
-/* Desktop composition from the Figma artboard. */
 @media (min-width: 1200px) {
   .header { min-height: 100px; flex-wrap: nowrap; gap: 24px; }
   .logo { font-size: 22px; }
@@ -324,5 +317,12 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
   @keyframes reveal { from { opacity: .6; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 }
 
-/* Sprite placement mirrors the original individual images/backgrounds. */
 .facilities-grid-wrapper h2 .facilities-star { --icon-size: .3em; position: absolute; left: calc(20% - .06em); top: calc(90% - .2820895522em); }
+
+.accordion-item header { position: relative; }
+.accordion-item header > * { transform-origin: top left; }
+.accordion-item.facility-moving { overflow: clip; }
+.accordion-item header > p.facility-outgoing { display: block; position: absolute; grid-area: auto; margin: 0; max-width: none; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .accordion-toggle .sprite { transition: none; }
+}

@@ -1,10 +1,5 @@
--- Run AFTER 001_initial.sql in Supabase SQL Editor. Safe to run again.
 begin;
-
--- A simulated payment is never recorded as a real paid transaction.
 alter table public.bookings add column if not exists demo_paid boolean not null default false;
-
--- Only occupancy is public. Guest names and user IDs remain protected by RLS.
 create or replace function public.room_availability()
 returns table (room_id uuid, check_in date, check_out date)
 language sql stable security definer set search_path = ''
@@ -35,8 +30,6 @@ declare
 begin
   if v_user is null then raise exception 'SIGN_IN_REQUIRED' using errcode = '42501'; end if;
   if p_id is null then raise exception 'INVALID_BOOKING'; end if;
-
-  -- Serialize retries of the same request (including a lost HTTP response).
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_id::text, 0));
   select * into v_booking from public.bookings where id = p_id;
   if found then
@@ -64,8 +57,6 @@ begin
     where id = p_room_id and is_active = true for share;
   if not found then raise exception 'ROOM_UNAVAILABLE'; end if;
   if p_expected_rate is distinct from v_rate then raise exception 'PRICE_CHANGED'; end if;
-
-  -- The existing exclusion constraint prevents overlapping concurrent reservations.
   insert into public.bookings (
     id, room_id, user_id, guest_name, check_in, check_out,
     arrival_time, departure_time, nightly_rate, payment_method, demo_paid
@@ -78,7 +69,5 @@ end;
 $$;
 revoke all on function public.create_booking(uuid,uuid,text,date,date,time,time,text,numeric) from public, anon, authenticated;
 grant execute on function public.create_booking(uuid,uuid,text,date,date,time,time,text,numeric) to authenticated;
-
--- No direct browser inserts/updates: owner, rate and payment flags come from the function.
 revoke insert, update, delete on public.bookings from anon, authenticated;
 commit;

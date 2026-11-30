@@ -1,4 +1,3 @@
-// Shared full-screen mobile navigation; desktop links keep their normal layout.
 (() => {
   const header = document.querySelector('.masthead, .home-page .header');
   const nav = header?.querySelector('.room-nav, .mobile-menu');
@@ -16,8 +15,6 @@
   toggle.setAttribute('aria-label', 'Menu');
   toggle.setAttribute('aria-controls', nav.id);
   toggle.setAttribute('aria-expanded', 'false');
-
-  // The fixed viewport clips the off-screen panel, avoiding horizontal scroll.
   const viewport = document.createElement('div');
   viewport.className = 'nav-viewport';
   const panel = document.createElement('div');

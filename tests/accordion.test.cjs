@@ -1,0 +1,48 @@
+const {JSDOM} = require('jsdom');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.join(__dirname, '..');
+const tick = () => new Promise(setImmediate);
+(async () => {
+  const dom = new JSDOM(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), {runScripts:'outside-only'});
+  const w = dom.window, d = w.document, animations = [];
+  const motion = {matches:false, addEventListener(type, callback){this.changed=callback;}};
+  w.matchMedia = () => motion;
+  w.IntersectionObserver = class {observe(){}};
+  w.Element.prototype.animate = function(frames, timing) {
+    let resolve, reject;
+    const animation = {timing, finished:new Promise((ok, fail)=>{resolve=ok;reject=fail;}), cancel(){reject(Error('cancelled'));}, finish(){resolve();}};
+    animations.push(animation); return animation;
+  };
+  w.eval(fs.readFileSync(path.join(root, 'assets/js/script.js'), 'utf8'));
+  const toggles = [...d.querySelectorAll('.accordion-toggle')];
+  const states = () => toggles.map(t=>t.getAttribute('aria-expanded'));
+  assert.deepEqual(states(), ['true','false','false']);
+  toggles[1].click();
+  assert.deepEqual(states(), ['false','true','false']);
+  assert.equal(d.querySelectorAll('.facility-moving').length, 2);
+  const ghost = d.querySelector('.facility-outgoing');
+  assert.equal(ghost.hasAttribute('id'), false);
+  assert.equal(ghost.inert, true);
+  assert.equal(ghost.getAttribute('aria-hidden'), 'true');
+  assert(animations.every(a=>a.timing.duration===2000));
+  toggles[1].click(); // Reverse before the opening animation has finished.
+  toggles[2].click();
+  animations.forEach(a=>a.finish()); await tick();
+  assert.deepEqual(states(), ['false','false','true']);
+  assert.equal(d.querySelectorAll('.facility-moving,.facility-outgoing').length, 0);
+  toggles[0].click();
+  w.dispatchEvent(new w.Event('resize')); await tick();
+  assert.equal(d.querySelectorAll('.facility-moving,.facility-outgoing').length, 0);
+  toggles[1].click();
+  d.dispatchEvent(new w.Event('hotel-language-change')); await tick();
+  assert.equal(d.querySelectorAll('.facility-moving,.facility-outgoing').length, 0);
+  motion.matches = true; motion.changed();
+  const count = animations.length;
+  toggles[1].click();
+  assert.deepEqual(states(), ['false','false','false']);
+  assert.equal(animations.length, count, 'reduced motion skips animation');
+  dom.window.close();
+  console.log('PASS: accordion open/close, interrupted transitions, exclusive panel, resize/language cleanup and reduced motion.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

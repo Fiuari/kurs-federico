@@ -1,4 +1,3 @@
-/* Shared homepage / facilities contact and footer. Phone layout first. */
 .get-in-touch, .site-footer {
   --cream: #fffcf6; --green: #313f38; --gold: #fcd043;
   --line: rgb(49 63 56 / 25%); --edge: clamp(16px, 2.08vw, 40px); --space: clamp(72px, 10.4vw, 200px);
@@ -30,7 +29,6 @@
 .git-form-group{border-bottom:1px solid var(--line)}
 .git-booking{background:var(--green);color:var(--cream)}
 .git-booking:hover{background:#46594e}
-.git-wrapper>.poly-booking,.git-wave{display:none}
 .site-footer{display:grid;gap:40px;padding-block:48px;border-top:1px solid var(--line)}
 .footsec{display:grid;align-content:start;gap:24px;max-width:42ch}
 .footertitle{font-size:20px;text-transform:uppercase}

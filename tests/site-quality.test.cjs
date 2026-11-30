@@ -29,7 +29,6 @@ for(const file of fs.readdirSync(path.join(root,'assets/css')).filter(f=>f.endsW
   const source=fs.readFileSync(path.join(root,'assets/css',file),'utf8');
   css.parse(source,{onParseError(error){throw new Error(file+': '+error.message);}});
 }
-// Menu keyboard and outside-click behavior without network or user data.
 const dom=new JSDOM(fs.readFileSync(path.join(root,'auth.html'),'utf8'),{runScripts:'outside-only'});
 dom.window.eval(fs.readFileSync(path.join(root,'assets/js/site.js'),'utf8'));
 const d=dom.window.document, button=d.querySelector('.nav-toggle');

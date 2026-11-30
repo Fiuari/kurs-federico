@@ -13,7 +13,6 @@ async function updateAdminLink() {
 document.addEventListener("hotel-auth-change", () => {
   ++adminLinkVersion;
   manageRoomsLink.hidden = true;
-  // Supabase calls must run outside onAuthStateChange's synchronous callback.
   setTimeout(updateAdminLink, 0);
 });
 updateAdminLink();

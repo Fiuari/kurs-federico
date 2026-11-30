@@ -1,4 +1,3 @@
-// Express checks the token and role; Supabase RLS also protects every query.
 async function isHotelAdmin() { return await apiRequest("/me/admin", {authenticated:true}) === true; }
 async function requireHotelAdmin() {
   const { data, error } = await getHotelClient().auth.getUser();
