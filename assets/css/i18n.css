@@ -13,7 +13,7 @@
 html[lang="uk"] h1, html[lang="uk"] h2, html[lang="uk"] h3, html[lang="uk"] h5,
 html[lang="uk"] .number, html[lang="uk"] .title { font-family: Georgia, 'Times New Roman', serif; }
 html[lang="uk"] .title-wrapper h1 { font-family: Miracle, Georgia, serif; }
-html[lang="uk"] .home-page h2 { font-size: clamp(24px, 6.5vw, 38px); overflow-wrap: anywhere; }
+html[lang="uk"] .home-page h2 { font-size: clamp(40px, 6.5vw, 38px); overflow-wrap: anywhere; }
 html[lang="uk"] .home-page .facilities-grid-wrapper h2 { font-size: clamp(56px, 8vw, 130px); }
 html[lang="uk"] .home-page .git-title { font-size: clamp(44px, 9vw, 174px); }
 html[lang="uk"] .home-page .rooms-text-wrapper h3 { font-size: clamp(28px, 2.8vw, 46px); }
