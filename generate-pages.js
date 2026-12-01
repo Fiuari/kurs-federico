@@ -2,6 +2,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const legacyRooms = require("./data/rooms");
 const facilities = require("./data/facilities");
+const aboutContent = require("./data/about.json");
+const galleryImages = require("./data/gallery.json");
 const imageManifest = require("./assets/img/image-manifest.json");
 const root = __dirname;
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
@@ -38,6 +40,16 @@ for (const [i, facility] of facilities.entries()) {
   facilityCards.push(render(read("templates/facility-card.html"), { ...facility, number: String(i + 1).padStart(2, "0") }).trimEnd());
 }
 let home = replaceCards(read("index.html"), "room-template", [read("templates/room-card.html").trimEnd()]);
+home = replaceCards(home, "about-content", [
+  render('<h3 class="white">{{heading}}</h3>', aboutContent),
+  ...aboutContent.paragraphs.map(text => render('<p class="white">{{text}}</p>', {text}))
+]);
+home = replaceCards(home, "gallery-images", galleryImages.map(item => render(
+  '<img src="assets/img/{{file}}" alt="{{alt}}" class="{{className}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async">',
+  {...item, width: String(item.width), height: String(item.height), className: item.slot +
+    (['galone', 'galthreemob'].includes(item.slot) ? '' : ' animate-on-scroll') +
+    (['galthree', 'galfive'].includes(item.slot) ? ' p30' : '')}
+)));
 home = replaceCards(home, "facility-cards", facilityCards);
 home = replaceCards(home, "contact-block", [render(read("templates/contact.html"), { base: "" }).trimEnd()]);
 home = replaceCards(home, "footer-block", [render(read("templates/footer.html"), { base: "", showHomeLink: false }).trimEnd()]);

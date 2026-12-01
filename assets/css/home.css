@@ -326,3 +326,6 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 @media (prefers-reduced-motion: reduce) {
   .accordion-toggle .sprite { transition: none; }
 }
+.json-notice { padding: 16px var(--edge); color: var(--paper); }
+.json-notice button { margin-top: 8px; padding: 8px 16px; background: transparent; color: var(--gold); border: 1px solid currentColor; font: inherit; cursor: pointer; }
+.json-notice button:disabled { opacity: .6; cursor: wait; }

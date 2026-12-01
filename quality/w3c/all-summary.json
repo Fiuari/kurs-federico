@@ -55,8 +55,8 @@
   },
   {
     "file": "index.html",
-    "sha256": "6ca0ab186fe53b6d6039a80757932681b7afcb696c9fea5d4605b1cc6572ae19",
-    "checked_utc": "2026-11-29T23:55:41.729743+00:00",
+    "sha256": "3d3f89856290052c04f433df32e285d3651894ebb77b7eb24bb7451b5fccdff4",
+    "checked_utc": "2026-12-01T07:13:00.281351+00:00",
     "validator": "https://validator.w3.org/nu/?out=json",
     "errors": 0,
     "warnings": 0,
@@ -205,8 +205,8 @@
   },
   {
     "file": "assets/css/home.css",
-    "sha256": "3a314b0f2ca9218eac724da5fee9372e7be3941f80e09967966f8ba75a499225",
-    "checked_utc": "2026-11-29T23:56:11.811784+00:00",
+    "sha256": "caab9e4d38db85651e8f5ff2c47731c2899b14ad45e2b16da712e09cf2354fb9",
+    "checked_utc": "2026-12-01T07:13:02.015026+00:00",
     "validator": "https://jigsaw.w3.org/css-validator/validator",
     "profile": "css3svg",
     "errors": 0,

@@ -1,0 +1,58 @@
+[
+  {
+    "file": "galleryone.png",
+    "alt": "Gallery image 1",
+    "slot": "galone",
+    "width": 2560,
+    "height": 1677
+  },
+  {
+    "file": "gallerytwo.png",
+    "alt": "Gallery image 2",
+    "slot": "galtwo",
+    "width": 936,
+    "height": 852
+  },
+  {
+    "file": "gallerythree.png",
+    "alt": "Gallery image 3",
+    "slot": "galthree",
+    "width": 855,
+    "height": 1158
+  },
+  {
+    "file": "galleryfour.png",
+    "alt": "Gallery image 4",
+    "slot": "galfour",
+    "width": 936,
+    "height": 1200
+  },
+  {
+    "file": "galleryfive.png",
+    "alt": "Gallery image 5",
+    "slot": "galfive",
+    "width": 1329,
+    "height": 852
+  },
+  {
+    "file": "aboutusone.png",
+    "alt": "Mobile gallery about image",
+    "slot": "galonemob",
+    "width": 1818,
+    "height": 2550
+  },
+  {
+    "file": "best.png",
+    "alt": "Mobile gallery best apartments image",
+    "slot": "galtwomob",
+    "width": 2560,
+    "height": 1440
+  },
+  {
+    "file": "galthreemob.jpg",
+    "alt": "Mobile gallery image 3",
+    "slot": "galthreemob",
+    "width": 2560,
+    "height": 1708
+  }
+]

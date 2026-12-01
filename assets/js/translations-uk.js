@@ -1,4 +1,5 @@
 window.HOTEL_UK = {
+  "Could not update this section. Showing the saved content.": "Не вдалося оновити цей розділ. Показано збережений вміст.",
   "Home": "Головна",
   "About": "Про нас",
   "Rooms": "Номери",

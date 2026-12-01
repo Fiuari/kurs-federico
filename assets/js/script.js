@@ -85,3 +85,6 @@ const observer = new IntersectionObserver(entries => {
 });
 
 elements.forEach(el => observer.observe(el));
+document.addEventListener('hotel-content-loaded', event => {
+  event.detail.root.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+});
